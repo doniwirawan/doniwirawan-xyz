@@ -8,7 +8,7 @@ values (
   'kilas-balik-gowes-2026',
   'Kilas Balik Gowes 2026: 7.219 km, 171 Hari, dan Top 2% di Strava',
   'Tahun penuh pertama saya bersepeda, dalam angka: 186 kali gowes, 49.952 meter tanjakan, lima gowes di atas 100 km, dan hanya lima minggu yang kosong.',
-  $body$Tahun ini saya gowes **7.219 km dalam 186 kali jalan, di 171 hari yang berbeda**. Total tanjakannya 49.952 meter, dan total waktunya 328 jam di atas sadel. Strava menempatkan saya di **top 2%**.
+  $body$Tahun ini saya gowes **7.219 km dalam 186 kali jalan, di 171 hari yang berbeda**. Total tanjakannya 49.952 meter, dan total waktunya 328 jam di atas sadel. Dengan angka itu, saya masuk **top 2% pengguna Strava**.
 
 Padahal gowes pertama yang tercatat di Strava saya baru tanggal 4 Agustus 2025. Artinya 2026 adalah tahun penuh pertama saya bersepeda.
 
