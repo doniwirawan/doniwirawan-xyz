@@ -1,5 +1,85 @@
 [
   {
+    "slug": "malam-tidur-paling-pendek",
+    "title": "Malam Tidur Paling Pendek Saya Selalu yang Menuju Sabtu",
+    "excerpt": "Senin sampai Jumat hampir tujuh jam, Sabtu cuma 5 jam 53 menit. Gowes subuh ikut salah, tapi polanya sudah ada sebelum saya rutin gowes.",
+    "published_at": "2026-12-22T17:25:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-hari-tidur.png"
+  },
+  {
+    "slug": "berapa-malam-data-tidur",
+    "title": "Berapa Malam Data Tidur yang Cukup untuk Dipercaya?",
+    "excerpt": "Satu malam meleset satu jam, seminggu meleset 20 menit. Uji dari 855 malam data jam tangan, plus panduan kasar untuk membacanya.",
+    "published_at": "2026-12-22T17:24:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-berapa-malam.png"
+  },
+  {
+    "slug": "efisiensi-tidur-94-persen",
+    "title": "Efisiensi Tidur 94%, tapi Tetap Kurang Tidur",
+    "excerpt": "Malam di bawah lima jam pun nilainya 91,6%. Kenapa skor efisiensi bisa menipu, dan cara menghitung jam naik tempat tidur.",
+    "published_at": "2026-12-22T17:23:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-efisiensi.png"
+  },
+  {
+    "slug": "telat-tidur-satu-jam",
+    "title": "Telat Tidur Satu Jam, Hilang 36 Menit: Data dari 855 Malam",
+    "excerpt": "Jam bangun saya cuma mundur 19 menit untuk setiap jam telat tidur. Sisanya hilang. Cara mencari batas jam tidur Anda sendiri.",
+    "published_at": "2026-12-22T17:22:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-telat-tidur.png"
+  },
+  {
+    "slug": "kurang-tidur-dan-performa-gowes",
+    "title": "Kurang Tidur Bikin Gowes Lebih Pelan? Hasil dari 166 Gowes",
+    "excerpt": "Kecepatan saya setelah tidur di bawah enam jam sama dengan setelah tujuh jam. Kenapa hasilnya beda dari penelitian, dan apa artinya.",
+    "published_at": "2026-12-22T17:21:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-kecepatan.png"
+  },
+  {
+    "slug": "bulan-purnama-dan-tidur",
+    "title": "Benarkah Bulan Purnama Bikin Susah Tidur? Saya Cek 855 Malam",
+    "excerpt": "Di sekitar purnama saya tidur 6 jam 44 menit, di malam lain 6 jam 45 menit. Apa kata data saya, dan apa kata penelitian.",
+    "published_at": "2026-12-22T17:20:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bulan-purnama.png"
+  },
+  {
+    "slug": "resting-heart-rate-dan-hrv",
+    "title": "Resting Heart Rate Turun Setelah Rutin Gowes? Lihat Grafiknya Dulu",
+    "excerpt": "Turun dari 58,3 ke 56,3 bpm, tapi penurunannya mulai sebelum saya naik sepeda. Plus kenapa HRV harian terlalu berisik untuk dipercaya.",
+    "published_at": "2026-12-22T17:18:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-rhr.png"
+  },
+  {
+    "slug": "utang-tidur-tidak-terbayar",
+    "title": "Utang Tidur Saya Tidak Pernah Terbayar: Data dari 257 Malam Pendek",
+    "excerpt": "Setelah tidur di bawah enam jam, malam berikutnya cuma tiga menit lebih lama. Data 855 malam soal kurang tidur dan balas dendam tidur.",
+    "published_at": "2026-12-22T17:16:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-utang-tidur.png"
+  },
+  {
+    "slug": "deep-sleep-dan-rem",
+    "title": "Deep Sleep dan REM: Porsinya Selalu Sama, Berapa Pun Lama Tidurnya",
+    "excerpt": "Tidur empat jam atau delapan jam, sekitar seperempatnya deep sleep. Data 855 malam, dan seberapa jauh angka jam tangan bisa dipercaya.",
+    "published_at": "2026-12-22T17:14:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-deep-rem.png"
+  },
+  {
+    "slug": "skor-stres-jam-tangan",
+    "title": "Skor Stres di Jam Tangan: Apa yang Sebenarnya Diukur?",
+    "excerpt": "Dari 510 hari data, skor stres saya bergerak bersama resting heart rate, dan hampir tidak ada hubungannya dengan tidur atau jumlah langkah.",
+    "published_at": "2026-12-22T17:12:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-stres-rhr.png"
+  },
+  {
     "slug": "tidur-stres-dan-gowes",
     "title": "855 Malam Tidur, Stres, dan Gowes: Yang Saya Pelajari dari Data Sendiri",
     "excerpt": "Gowes membuat tidur saya lebih panjang malam sesudahnya, tapi gowes subuh memotongnya malam sebelumnya. Plus kenapa skor stres di jam tangan hampir tidak bergerak.",
