@@ -25,6 +25,8 @@
   }
 
   function enhance(table) {
+    // Rows in different units or a list of dates: a total would be nonsense.
+    if (table.closest('.plain-table')) return;
     var head = table.tHead;
     var body = table.tBodies[0];
     if (!head || !body || !head.rows[0] || body.rows.length < 3) return;

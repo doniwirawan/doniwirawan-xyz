@@ -693,6 +693,10 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
   color: var(--ink); padding: 6px 12px 0 0;
 }
 .post-body figcaption { font: 14px/1.5 var(--text); color: var(--mute); text-align: center; margin-top: 10px; }
+.plain-table { overflow-x: auto; margin: 32px 0; }
+/* 9:16 cards side by side */
+.post-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 2vw, 20px); margin: 32px 0; }
+.post-cards img { display: block; width: 100%; }
 .post-body hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .post-body li { margin-bottom: 8px; }
 .post-body img { max-width: 100%; height: auto; }
