@@ -1,4 +1,4 @@
--- Six posts from the same 2026 Strava data as "Kilas Balik Gowes 2026",
+-- Five posts from the same 2026 Strava data as "Kilas Balik Gowes 2026",
 -- with the nine double-recorded rides removed. One adds sleep and stress averages from a Huawei Health export.
 
 insert into public.posts (slug, title, excerpt, body, published, published_at, cover_url, lang)
@@ -201,71 +201,6 @@ on conflict (slug) do nothing;
 
 insert into public.posts (slug, title, excerpt, body, published, published_at, cover_url, lang)
 values (
-  'gowes-pagi-atau-sore',
-  'Gowes Pagi atau Sore? Jawaban dari 174 Gowes Saya',
-  'Sore lebih sering, pagi lebih jauh, dan kecepatannya hampir sama. Data setahun gowes di Bali, dipisah menurut jam berangkat.',
-  $body$Tahun ini saya gowes sore lebih sering, tapi gowes pagi lebih jauh. **Sore 95 kali dengan rata-rata 31,8 km, pagi 79 kali dengan rata-rata 48 km.** Soal kecepatan, di rute yang relatif datar keduanya hampir sama persis.
-
-Data ini dari 174 gowes luar ruangan saya, 1 Januari sampai 22 Desember 2026.
-
-## Saya tidak pernah mulai jam 10 pagi sampai jam 3 sore
-
-<figure>
-  <img src="/images/blog/gowes-data/pagi-atau-sore.webp" alt="Grafik jam mulai gowes. Jam 5 pagi 37 kali, jam 6 33 kali, jam 7 6 kali, jam 8 2 kali, jam 9 1 kali, lalu kosong sampai jam 15 1 kali, jam 16 20 kali, jam 17 59 kali, jam 18 14 kali, jam 21 1 kali." width="1000" height="640" loading="lazy">
-  <figcaption>Jumlah gowes menurut jam mulai, waktu Bali.</figcaption>
-</figure>
-
-Polanya cuma dua: berangkat jam 5 atau 6 pagi, atau jam 5 sore. Jam 17 saja menyumbang 59 gowes, sepertiga dari semuanya.
-
-## Hari kerja sore, akhir pekan pagi
-
-<div class="plain-table">
-
-| | Pagi | Sore |
-| --- | ---: | ---: |
-| Senin sampai Jumat | 38 kali | 81 kali |
-| Sabtu dan Minggu | 41 kali | 14 kali |
-| Total jarak | 3.792 km | 3.021 km |
-| Rata-rata sekali jalan | 48,0 km | 31,8 km |
-
-</div>
-
-Sabtu dan Minggu saya libur, jadi gowes panjang jatuhnya di sana, dan berangkatnya pagi. Kedelapan gowes saya yang lebih dari 80 km semuanya mulai antara jam 5 dan jam 6 pagi. Begitu juga semua gowes dengan tanjakan di atas 1.000 meter.
-
-Alasannya praktis. Gowes 100 km saya, kalau berhentinya ikut dihitung, bisa makan waktu tujuh sampai sembilan jam. Kalau berangkat jam 5 sore, pulangnya lewat tengah malam.
-
-## Lebih cepat pagi atau sore?
-
-Kalau semua gowes dihitung, sore terlihat lebih cepat: 22,7 km/jam lawan 21,5 km/jam. Itu karena gowes pagi saya lebih banyak tanjakannya.
-
-Jadi saya bandingkan yang setara saja, yaitu gowes 25 sampai 60 km dengan tanjakan di bawah 8 meter per kilometer:
-
-<div class="plain-table">
-
-| | Pagi | Sore |
-| --- | ---: | ---: |
-| Gowes | 46 kali | 83 kali |
-| Kecepatan rata-rata | 22,8 km/jam | 22,9 km/jam |
-| Heart rate rata-rata | 135 bpm | 140 bpm |
-
-</div>
-
-Kecepatannya sama, tapi heart rate pagi lebih rendah sekitar 5 sampai 6 detak per menit. Heart rate hanya tercatat di 30 gowes pagi dan 60 gowes sore, dan saya tidak tahu pasti penyebabnya. Suhu, capek setelah seharian beraktivitas, atau rutenya yang sedikit lebih menanjak di sore hari semuanya mungkin berpengaruh.
-
-## Yang bisa Anda ambil
-
-Pilih jam yang paling mungkin Anda jalani terus. Buat saya itu sore di hari kerja dan pagi di akhir pekan, dan pola itu cukup untuk [6.844 km setahun](/blog/kilas-balik-gowes-2026).
-
-Kalau Anda membandingkan performa pagi dan sore, jangan lihat rata-rata semua gowes. Samakan dulu jarak dan tanjakannya. Cara membaca angka lainnya ada di [Cara Membaca Data Strava](/blog/cara-membaca-data-strava).$body$,
-  true,
-  '2026-12-22T16:50:00.000Z',
-  'https://doniwirawan.xyz/images/blog/cover-pagi-atau-sore.png',
-  'id'
-)
-on conflict (slug) do nothing;
-
-insert into public.posts (slug, title, excerpt, body, published, published_at, cover_url, lang)
-values (
   'road-vs-gravel-data-strava',
   'Sepeda Road atau Gravel? Data dari 171 Gowes dengan Keduanya',
   'Road saya lebih cepat 1,2 km/jam di atas kertas. Setelah periodenya disamakan, selisihnya di jalan datar tinggal 0,3 km/jam. Di tanjakan ceritanya beda.',
@@ -371,7 +306,7 @@ Untuk 2026, saya bagi malam menjadi tiga kelompok yang tidak tumpang tindih: mal
 
 Masalahnya ada di jam tidurnya. Sebelum gowes subuh saya bangun satu setengah jam lebih awal, tapi tidurnya cuma setengah jam lebih awal. Sisanya hilang. Deep sleep saya ikut turun sekitar 22 menit.
 
-Karena [gowes pagi saya kebanyakan di akhir pekan](/blog/gowes-pagi-atau-sore), korbannya terlihat jelas di malam Sabtu. Rata-rata tidurnya cuma 5 jam 53 menit, paling pendek dalam seminggu, padahal Sabtu saya libur.
+Karena gowes subuh saya banyak di akhir pekan, korbannya terlihat jelas di malam Sabtu. Rata-rata tidurnya cuma 5 jam 53 menit, paling pendek dalam seminggu, padahal Sabtu saya libur.
 
 ## Sesudah gowes, saya tidur lebih awal
 
@@ -429,7 +364,7 @@ Turunnya resting heart rate cocok dengan yang saya rasakan: badan lebih fit, dan
 ## Yang saya pelajari
 
 1. Kalau besok gowes subuh, malam ini harus tidur sebelum pukul 22.30. Mengandalkan alarm saja jelas tidak cukup.
-2. Gowes sore di hari kerja aman untuk tidur saya.
+2. Gowes sore aman untuk tidur saya.
 3. Untuk tidur lebih lama, yang perlu saya ubah jam mulai tidurnya.
 4. Skor stres di jam tangan tidak saya jadikan patokan harian.
 
