@@ -63,7 +63,7 @@ Written by the author of Ascent, in Indonesian.
 
 - [Aman Nggak Menyambungkan Strava ke Aplikasi Pihak Ketiga?](https://doniwirawan.xyz/blog/aman-connect-strava-ke-aplikasi-pihak-ketiga): what the OAuth scopes mean, five questions for judging any third-party Strava app, how to revoke access at strava.com/settings/apps, and Ascent answered against that same checklist.
 - [Konsistensi Bersepeda](https://doniwirawan.xyz/blog/konsistensi-bersepeda-heatmap-streak): reading a calendar heatmap and a map heatmap, what active-days-per-week tells you that monthly distance hides, and why streaks punish rest days.
-- [Kilas Balik Gowes 2026](https://doniwirawan.xyz/blog/kilas-balik-gowes-2026): the author's own cycling year from Strava, rides only, 1 January to 22 December 2026: 186 rides, 7,219 km, 49,952 m climbed, Eddington 48.
+- [Kilas Balik Gowes 2026](https://doniwirawan.xyz/blog/kilas-balik-gowes-2026): the author's own cycling year from Strava, rides only, 1 January to 22 December 2026: 177 rides, 6,844 km, 47,193 m climbed, Eddington 47.
 - [Segment, PR, KOM, dan Local Legend di Strava](https://doniwirawan.xyz/blog/segment-pr-kom-strava): what each term means (Local Legend rewards frequency, not speed), why segment leaderboards control for nothing, and why your own PR is the useful number.
 - [Kadens Bersepeda yang Ideal](https://doniwirawan.xyz/blog/kadens-bersepeda-yang-ideal): the trade-off cadence actually makes between joint load and cardiovascular load, and why the widely-quoted 90 rpm is an observation of professionals rather than a settled optimum.
 
