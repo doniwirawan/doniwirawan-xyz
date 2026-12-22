@@ -9,7 +9,7 @@ in a Dawn Ride editorial-athletic language with Nike-derived type and controls.
 
 ## Visual thesis
 The home page reads like one ride, from before sunrise to dusk. Each section is a leg with a
-clock time (05:30 hero → 06:15 writing → 07:00 apps → 08:30 work → 10:00 cycling → 12:30
+clock time (05:30 hero → 06:15 writing → 07:00 apps → 08:30 work → 10:00 cycling → 11:15 snorkeling → 12:30
 reading → 15:00 about → 17:45 connect → dusk footer). The page background is one gradient over
 the whole document, so scrolling literally moves through the day. A route line with waypoint
 dots runs down the left rail and draws itself as you scroll (identity motif).

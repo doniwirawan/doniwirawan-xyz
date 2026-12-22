@@ -461,6 +461,16 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 .strava-card .card-light, [data-theme="light"] .strava-card .card-dark { display: none; }
 [data-theme="light"] .strava-card .card-light { display: block; }
 
+/* ── snorkeling (11:15): first photo full width, the rest in pairs ── */
+#snorkeling-title { font-size: clamp(52px, 11vw, 168px); }
+.reef { display: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.4vw, 20px); }
+.reef figure { margin: 0; }
+.reef img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 760px) {
+  .reef { grid-template-columns: 1fr 1fr; }
+  .reef figure:first-child, .reef figure:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+
 /* ── reading (12:30) ── */
 #now:empty { display: none; }
 .books { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line-strong); margin-bottom: 40px; }
