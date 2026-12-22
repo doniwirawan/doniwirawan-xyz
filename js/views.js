@@ -10,7 +10,7 @@
   if (path.indexOf('/admin') === 0) return;
 
   // Posts live at /blog/<slug>; everything else has no slug of its own.
-  var match = path.match(/^\/blog\/(.+)$/);
+  var match = path.match(/^(?:\/en)?\/blog\/(.+)$/);
 
   // Only where the visitor came from, never the full referring URL.
   var referrer = '';

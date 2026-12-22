@@ -8,7 +8,7 @@ import { marked } from 'https://esm.sh/marked@12';
 import DOMPurify from 'https://esm.sh/dompurify@3';
 
 const article = document.getElementById('post');
-const slug = decodeURIComponent(location.pathname.replace(/^\/blog\/?/, '').replace(/\/$/, ''));
+const slug = decodeURIComponent(location.pathname.replace(/^(\/en)?\/blog\/?/, '').replace(/\/$/, ''));
 
 const fmt = (d) => new Date(d).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'

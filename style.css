@@ -185,6 +185,19 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 :root[data-theme="light"] .theme-toggle .to-dark { display: block; }
 :root[data-theme="light"] .theme-toggle .to-light { display: none; }
 .nav-toggle { display: none; }
+
+/* ID | EN on the blog. The current language is filled; the other is the link. */
+.lang-switch { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--fill); }
+.lang-switch a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; height: 36px; padding: 0 8px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; text-decoration: none; color: var(--soft);
+  transition: background-color .15s, color .15s;
+}
+.lang-switch a:hover { color: var(--ink); background: var(--fill-2); }
+.lang-switch a[aria-current="true"] { background: var(--ink); color: var(--on-ink); }
+/* Narrow phones: the name gives way to the switch, the picture stays. */
+@media (max-width: 400px) { .nav:has(.lang-switch) .nav-name { font-size: 0; gap: 0; } }
 .nav-toggle .close, .nav-toggle[aria-expanded="true"] .open { display: none; }
 .nav-toggle[aria-expanded="true"] .close { display: block; }
 

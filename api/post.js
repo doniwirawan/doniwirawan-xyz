@@ -12,7 +12,7 @@
 // unknown slug falls back to the browser-rendered shell.
 
 import { marked } from 'marked';
-import { SITE, AUTHOR, postBySlug, otherPosts, escapeHtml } from './_site.js';
+import { SITE, AUTHOR, postBySlug, otherPosts, englishPosts, inLang, postPath, escapeHtml } from './_site.js';
 
 const chrome = {
   head: `<meta charset="utf-8">
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })();
 </script>`,
 
-  nav: `<!-- Google Tag Manager (noscript) -->
+  nav: (switcher = '', blogHref = '/blog') => `<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3FBDCFQ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -59,12 +59,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/#apps">Apps</a>
       <a href="/#work">Work</a>
       <a href="/#cycling">Cycling</a>
-      <a href="/blog">Blog</a>
+      <a href="${blogHref}">Blog</a>
       <a href="/#about">About</a>
       <a href="/#connect">Connect</a>
     </nav>
     <div class="nav-actions">
-      <button class="theme-toggle" type="button" aria-label="Switch theme">
+${switcher}      <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
@@ -76,7 +76,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>`,
 
-  footer: `<footer class="footer">
+  footer: (blogHref = '/blog') => `<footer class="footer">
   <div class="wrap">
     <p class="footer-mark display" aria-hidden="true">Doni Wirawan</p>
     <p class="aksara" lang="ban" aria-hidden="true">ᬤᭀᬦᬶ​ᬯᬶᬭᬯᬦ᭄</p>
@@ -84,7 +84,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>© <span id="yr">2026</span> Doni Wirawan</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="/">Home</a>
-        <a href="/blog">Blog</a>
+        <a href="${blogHref}">Blog</a>
         <a href="/terms">Terms</a>
         <a href="/privacy">Privacy</a>
         <a href="https://github.com/doniwirawan" target="_blank" rel="noopener">GitHub</a>
@@ -103,22 +103,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script defer src="/js/tables.js"></script>`,
 };
 
-const page = ({ title, head = '', body, lang = 'en' }) => `<!DOCTYPE html>
-<html lang="${escapeHtml(lang)}">
+// The few words around a post, in the language of the post.
+const UI = {
+  id: { next: 'Baca selanjutnya', all: '← Semua artikel', locale: 'id-ID' },
+  en: { next: 'Read next', all: '← All posts', locale: 'en-GB' },
+};
+const ui = (lang) => UI[lang] || UI.en;
+
+// ID | EN. Only on posts that exist in both languages.
+const langSwitch = (slug, lang) => {
+  const link = (code, href, label) =>
+    `<a href="${href}" hreflang="${code}" lang="${code}" data-lang="${code}" aria-label="${label}"${code === lang ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`;
+  return `      <div class="lang-switch" role="group" aria-label="Bahasa / Language">
+        ${link('id', `/blog/${escapeHtml(slug)}`, 'Bahasa Indonesia')}
+        ${link('en', `/en/blog/${escapeHtml(slug)}`, 'English')}
+      </div>
+`;
+};
+
+const page = ({ title, head = '', body, lang = 'en', switcher = '', blogHref = '/blog' }) => `<!DOCTYPE html>
+<html lang="${escapeHtml(lang)}"${switcher ? ' data-lang-page' : ''}>
 <head>
 ${chrome.head}
 <title>${escapeHtml(title)}</title>
 ${head}
 </head>
 <body>
-${chrome.nav}
+${chrome.nav(switcher, blogHref)}
 
 <main id="main" class="doc">
 ${body}
-  <p class="back-link"><a href="/blog">← All posts</a></p>
+  <p class="back-link"><a href="${blogHref}">${ui(lang).all}</a></p>
 </main>
 
-${chrome.footer}
+${chrome.footer(blogHref)}
 </body>
 </html>`;
 
@@ -133,28 +151,28 @@ const shell = () => page({
 <script type="module" src="/js/post.js"></script>
 </body>`);
 
-const fmt = (d) => new Date(d).toLocaleDateString('en-GB', {
+const fmt = (d, lang) => new Date(d).toLocaleDateString(ui(lang).locale, {
   day: 'numeric', month: 'long', year: 'numeric',
 });
 
 // Three other posts to read next. Mirrors the card markup the blog index builds,
 // so both pages share the same styles.
-function renderRecs(recs) {
+function renderRecs(recs, lang) {
   if (!recs.length) return '';
 
   const cards = recs.map((rec) => `
-      <a class="post-card" href="/blog/${escapeHtml(rec.slug)}">
+      <a class="post-card" href="${postPath(rec)}">
         <div class="frame"><img class="post-cover" src="${escapeHtml(rec.cover_url || '/images/icon.png')}" alt="" width="1200" height="800" loading="lazy"></div>
         <div class="post-card-text">
           <h3>${escapeHtml(rec.title)}</h3>
-          <p class="post-date">${rec.published_at ? escapeHtml(fmt(rec.published_at)) : ''}</p>
+          <p class="post-date">${rec.published_at ? escapeHtml(fmt(rec.published_at, lang)) : ''}</p>
           ${rec.excerpt ? `<p class="post-excerpt">${escapeHtml(rec.excerpt)}</p>` : ''}
         </div>
       </a>`).join('');
 
   return `
   <section class="post-recs">
-    <h2>Read next</h2>
+    <h2>${ui(lang).next}</h2>
     <div class="posts-grid">${cards}
     </div>
   </section>`;
@@ -192,7 +210,9 @@ function faqEntities(md) {
 }
 
 function render(post, slug, recs = []) {
-  const url = `${SITE}/blog/${slug}`;
+  const url = SITE + postPath(post);
+  const both = Boolean(englishPosts()[slug]);
+  const original = `/blog/${slug}`;
   const title = `${post.title} — ${AUTHOR}`;
   const cover = post.cover_url || '';
 
@@ -210,7 +230,11 @@ function render(post, slug, recs = []) {
   // The body is written by the site owner alone (RLS lets nobody else near it),
   // so this is the author's own markdown — rendered, not sanitised, the same way
   // any static site generator treats its source.
-  const article = marked.parse(post.body || '');
+  // In an English version, links to other posts go to their English version too.
+  const article = marked.parse(post.body || '').replace(
+    /href="\/blog\/([^"#?]+)/g,
+    (m, s) => (post.translated && englishPosts()[s] ? `href="/en/blog/${s}` : m),
+  );
 
   // The covers are SVG, which browsers render happily but no social crawler
   // will: X, Facebook, LinkedIn and WhatsApp all need a raster, and fall back to
@@ -235,6 +259,7 @@ function render(post, slug, recs = []) {
     publisher: { '@type': 'Person', name: AUTHOR, url: SITE },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: lang,
+    translationOfWork: post.translated ? { '@id': SITE + original } : undefined,
     wordCount,
     isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog`, name: `${AUTHOR} — Blog` },
   };
@@ -246,7 +271,7 @@ function render(post, slug, recs = []) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}${post.translated ? '/en' : ''}/blog` },
       { '@type': 'ListItem', position: 3, name: post.title, item: url },
     ],
   };
@@ -257,6 +282,11 @@ function render(post, slug, recs = []) {
     post.excerpt ? `<meta name="description" content="${escapeHtml(post.excerpt)}">` : '',
     // A post that ran somewhere else first should credit that copy as the original.
     `<link rel="canonical" href="${escapeHtml(post.canonical_url || url)}">`,
+    ...(both ? [
+      `<link rel="alternate" hreflang="id" href="${SITE}${escapeHtml(original)}">`,
+      `<link rel="alternate" hreflang="en" href="${SITE}/en${escapeHtml(original)}">`,
+      `<link rel="alternate" hreflang="x-default" href="${SITE}/en${escapeHtml(original)}">`,
+    ] : []),
     `<meta name="author" content="${escapeHtml(AUTHOR)}">`,
     `<meta property="og:type" content="article">`,
     `<meta property="og:site_name" content="${escapeHtml(AUTHOR)}">`,
@@ -292,20 +322,27 @@ function render(post, slug, recs = []) {
 
   const body = `  <article id="post">
     <h1>${escapeHtml(post.title)}</h1>
-    <p class="meta">${post.published_at ? escapeHtml(fmt(post.published_at)) : ''}</p>
+    <p class="meta">${post.published_at ? escapeHtml(fmt(post.published_at, lang)) : ''}</p>
     ${cover && !heroIsDuplicate ? `<img class="post-hero" src="${escapeHtml(cover)}" alt="" width="1200" height="800" fetchpriority="high">` : ''}
     <div class="post-body">${article}</div>
     ${origin}
-    <p class="post-note">How this was written: the thinking, the opinions and the first
+    ${post.translated
+    ? `<p class="post-note">I published this in Indonesian first and used AI to translate it into English. <a href="${escapeHtml(original)}" hreflang="id" data-lang="id">Read the Indonesian version</a>.</p>`
+    : `<p class="post-note">How this was written: the thinking, the opinions and the first
     draft are mine. I use AI to tighten the English afterwards — it is my third language,
-    and it helps me say what I actually meant.</p>
-  </article>${renderRecs(recs)}`;
+    and it helps me say what I actually meant.</p>`}
+  </article>${renderRecs(recs, lang)}`;
 
-  return page({ title, head, body, lang });
+  return page({
+    title, head, body, lang,
+    switcher: both ? langSwitch(slug, lang) : '',
+    blogHref: post.translated ? '/en/blog' : '/blog',
+  });
 }
 
 export default async function handler(req, res) {
   const slug = String(req.query?.slug || '').replace(/\/$/, '');
+  const wantsEnglish = req.query?.lang === 'en';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
   if (!slug) {
@@ -322,8 +359,17 @@ export default async function handler(req, res) {
       return res.status(200).send(shell());
     }
 
+    const shown = inLang(post, wantsEnglish ? 'en' : post.lang);
+
+    // Written in English, so the original address is the English one.
+    if (wantsEnglish && !shown.translated) {
+      res.setHeader('Location', `/blog/${encodeURIComponent(slug)}`);
+      return res.status(302).end();
+    }
+
+    const recs = otherPosts(slug).map((p) => inLang(p, shown.lang));
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=86400');
-    return res.status(200).send(render(post, slug, otherPosts(slug)));
+    return res.status(200).send(render(shown, slug, recs));
   } catch (err) {
     // The posts file could not be read. Degrade to what the site did before:
     // let the browser try. Never cache a failure.

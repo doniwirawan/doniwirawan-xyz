@@ -7,6 +7,9 @@
 
 Site: https://doniwirawan.xyz
 
+Languages: most posts are in Indonesian at /blog/<slug>. Every one of them also has an
+English version at /en/blog/<slug>, listed at https://doniwirawan.xyz/en/blog.
+
 ## Free tools
 
 - [Ascent](https://ascent-analytics.doniwirawan.xyz): a Strava analytics dashboard. [Source](https://github.com/doniwirawan/Ascent-Strava-Dashboard)

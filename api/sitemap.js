@@ -4,11 +4,12 @@
 // JavaScript has no links to follow and would never find a post. This gives it
 // the full list, generated from the same published rows the public can read.
 
-import { SITE, allPosts } from './_site.js';
+import { SITE, allPosts, englishPosts } from './_site.js';
 
 const PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/blog', priority: '0.8', changefreq: 'weekly' },
+  { path: '/en/blog', priority: '0.8', changefreq: 'weekly' },
   { path: '/terms', priority: '0.3', changefreq: 'yearly' },
   { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
 ];
@@ -24,12 +25,13 @@ export default async function handler(req, res) {
   let entries = PAGES.map((p) => url({ loc: SITE + p.path, ...p }));
 
   try {
-    entries = entries.concat(allPosts().map((p) => url({
-      loc: `${SITE}/blog/${encodeURIComponent(p.slug)}`,
+    const paths = (p) => ['', ...(englishPosts()[p.slug] ? ['/en'] : [])];
+    entries = entries.concat(allPosts().flatMap((p) => paths(p).map((prefix) => url({
+      loc: `${SITE}${prefix}/blog/${encodeURIComponent(p.slug)}`,
       lastmod: (p.updated_at || p.published_at || '').slice(0, 10) || undefined,
       changefreq: 'monthly',
       priority: '0.7',
-    })));
+    }))));
   } catch (err) {
     // A sitemap of just the static pages beats a 500: the crawler keeps the
     // pages it can still reach, and tries again later.

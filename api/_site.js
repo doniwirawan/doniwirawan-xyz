@@ -26,6 +26,28 @@ export function allPosts() {
   return cache;
 }
 
+// English versions of the Indonesian posts, keyed by slug: title, excerpt, body
+// and cover. A post written in English has no entry; it is its own English version.
+let english = null;
+export function englishPosts() {
+  if (!english) {
+    english = JSON.parse(
+      readFileSync(new URL('../data/posts-en.json', import.meta.url), 'utf8')
+    );
+  }
+  return english;
+}
+
+// The post as a reader of `lang` should see it.
+export function inLang(post, lang) {
+  const en = lang === 'en' && englishPosts()[post.slug];
+  return en ? { ...post, ...en, lang: 'en', translated: true } : post;
+}
+
+// English versions live under /en; everything else keeps its original address.
+export const postPath = (post) =>
+  `${post.translated ? '/en' : ''}/blog/${encodeURIComponent(post.slug)}`;
+
 export function postBySlug(slug) {
   return allPosts().find((p) => p.slug === slug) || null;
 }

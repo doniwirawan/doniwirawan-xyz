@@ -9,6 +9,7 @@
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/blog/latest", "destination": "/api/latest-post" },
     { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
+    { "source": "/en/blog/:slug", "destination": "/api/post?slug=:slug&lang=en" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ],
   "headers": [

@@ -5,7 +5,13 @@
     "excerpt": "Senin sampai Jumat hampir tujuh jam, Sabtu cuma 5 jam 53 menit. Gowes subuh ikut salah, tapi polanya sudah ada sebelum saya rutin gowes.",
     "published_at": "2026-12-22T17:25:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-hari-tidur.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-hari-tidur.png",
+    "lang": "id",
+    "en": {
+      "title": "My Shortest Night of Sleep Is Always Friday Night",
+      "excerpt": "Monday to Friday I get close to seven hours, on Saturday just 5 h 53 min. Dawn rides play a part, but the pattern is older than my riding.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-hari-tidur-en.png"
+    }
   },
   {
     "slug": "berapa-malam-data-tidur",
@@ -13,7 +19,13 @@
     "excerpt": "Satu malam meleset satu jam, seminggu meleset 20 menit. Uji dari 855 malam data jam tangan, plus panduan kasar untuk membacanya.",
     "published_at": "2026-12-22T17:24:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-berapa-malam.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-berapa-malam.png",
+    "lang": "id",
+    "en": {
+      "title": "How Many Nights of Sleep Data Do You Need Before You Can Trust It?",
+      "excerpt": "One night is off by an hour, a week by 20 minutes. A test on 855 nights of watch data, plus a rough guide to reading yours.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-berapa-malam-en.png"
+    }
   },
   {
     "slug": "efisiensi-tidur-94-persen",
@@ -21,7 +33,13 @@
     "excerpt": "Malam di bawah lima jam pun nilainya 91,6%. Kenapa skor efisiensi bisa menipu, dan cara menghitung jam naik tempat tidur.",
     "published_at": "2026-12-22T17:23:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-efisiensi.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-efisiensi.png",
+    "lang": "id",
+    "en": {
+      "title": "94% Sleep Efficiency, and Still Not Enough Sleep",
+      "excerpt": "Even my nights under five hours score 91.6%. Why a sleep efficiency score can mislead you, and how to work out your bedtime instead.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-efisiensi-en.png"
+    }
   },
   {
     "slug": "telat-tidur-satu-jam",
@@ -29,7 +47,13 @@
     "excerpt": "Jam bangun saya cuma mundur 19 menit untuk setiap jam telat tidur. Sisanya hilang. Cara mencari batas jam tidur Anda sendiri.",
     "published_at": "2026-12-22T17:22:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-telat-tidur.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-telat-tidur.png",
+    "lang": "id",
+    "en": {
+      "title": "Going to Bed an Hour Later Costs Me 36 Minutes of Sleep",
+      "excerpt": "For each hour I go to bed later, I wake up only 19 minutes later. The rest is lost. How to find your own bedtime limit, from 855 nights.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-telat-tidur-en.png"
+    }
   },
   {
     "slug": "kurang-tidur-dan-performa-gowes",
@@ -37,7 +61,13 @@
     "excerpt": "Kecepatan saya setelah tidur di bawah enam jam sama dengan setelah tujuh jam. Kenapa hasilnya beda dari penelitian, dan apa artinya.",
     "published_at": "2026-12-22T17:21:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-kecepatan.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-kecepatan.png",
+    "lang": "id",
+    "en": {
+      "title": "Does Poor Sleep Make You Slower on the Bike? Results From 166 Rides",
+      "excerpt": "My speed after sleeping under six hours matched my speed after seven. Why that differs from the research, and what it means.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-kecepatan-en.png"
+    }
   },
   {
     "slug": "bulan-purnama-dan-tidur",
@@ -45,7 +75,13 @@
     "excerpt": "Di sekitar purnama saya tidur 6 jam 44 menit, di malam lain 6 jam 45 menit. Apa kata data saya, dan apa kata penelitian.",
     "published_at": "2026-12-22T17:20:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bulan-purnama.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bulan-purnama.png",
+    "lang": "id",
+    "en": {
+      "title": "Does a Full Moon Affect Sleep? I Checked 855 Nights",
+      "excerpt": "Around the full moon I sleep 6 hours 44 minutes, on other nights 6 hours 45 minutes. What my data says, and what the research says.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-bulan-purnama-en.png"
+    }
   },
   {
     "slug": "resting-heart-rate-dan-hrv",
@@ -53,7 +89,13 @@
     "excerpt": "Turun dari 58,3 ke 56,3 bpm, tapi penurunannya mulai sebelum saya naik sepeda. Plus kenapa HRV harian terlalu berisik untuk dipercaya.",
     "published_at": "2026-12-22T17:18:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-rhr.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-rhr.png",
+    "lang": "id",
+    "en": {
+      "title": "Did Cycling Lower My Resting Heart Rate? Check the Chart First",
+      "excerpt": "It fell from 58.3 to 56.3 bpm, but part of the drop came before I got on a bike. Plus why daily HRV is too noisy to trust.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-rhr-en.png"
+    }
   },
   {
     "slug": "utang-tidur-tidak-terbayar",
@@ -61,7 +103,13 @@
     "excerpt": "Setelah tidur di bawah enam jam, malam berikutnya cuma tiga menit lebih lama. Data 855 malam soal kurang tidur dan balas dendam tidur.",
     "published_at": "2026-12-22T17:16:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-utang-tidur.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-utang-tidur.png",
+    "lang": "id",
+    "en": {
+      "title": "My Sleep Debt Never Gets Repaid: Data From 257 Short Nights",
+      "excerpt": "After sleeping under six hours, my next night was only three minutes longer. What 855 nights say about short sleep and catching up.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-utang-tidur-en.png"
+    }
   },
   {
     "slug": "deep-sleep-dan-rem",
@@ -69,7 +117,13 @@
     "excerpt": "Tidur empat jam atau delapan jam, sekitar seperempatnya deep sleep. Data 855 malam, dan seberapa jauh angka jam tangan bisa dipercaya.",
     "published_at": "2026-12-22T17:14:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-deep-rem.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-deep-rem.png",
+    "lang": "id",
+    "en": {
+      "title": "Deep Sleep and REM: The Share Stays the Same However Long I Sleep",
+      "excerpt": "Whether I sleep four hours or eight, about a quarter is deep sleep. Data from 855 nights, and how far to trust a watch's numbers.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-deep-rem-en.png"
+    }
   },
   {
     "slug": "skor-stres-jam-tangan",
@@ -77,7 +131,13 @@
     "excerpt": "Dari 510 hari data, skor stres saya bergerak bersama resting heart rate, dan hampir tidak ada hubungannya dengan tidur atau jumlah langkah.",
     "published_at": "2026-12-22T17:12:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-stres-rhr.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-stres-rhr.png",
+    "lang": "id",
+    "en": {
+      "title": "What Does a Smartwatch Stress Score Actually Measure?",
+      "excerpt": "Over 510 days, my stress score moved with my resting heart rate and had almost nothing to do with sleep or step count.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-stres-rhr-en.png"
+    }
   },
   {
     "slug": "tidur-stres-dan-gowes",
@@ -85,7 +145,13 @@
     "excerpt": "Gowes membuat tidur saya lebih panjang malam sesudahnya, tapi gowes subuh memotongnya malam sebelumnya. Plus kenapa skor stres di jam tangan hampir tidak bergerak.",
     "published_at": "2026-12-22T17:10:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-gowes.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-gowes.png",
+    "lang": "id",
+    "en": {
+      "title": "855 Nights of Sleep, Stress and Cycling: What My Own Data Taught Me",
+      "excerpt": "Riding made me sleep longer the night after, but dawn rides cut the night before. Plus why the stress score on my watch barely moves.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-gowes-en.png"
+    }
   },
   {
     "slug": "road-vs-gravel-data-strava",
@@ -93,7 +159,13 @@
     "excerpt": "Road saya lebih cepat 1,2 km/jam di atas kertas. Setelah periodenya disamakan, selisihnya di jalan datar tinggal 0,3 km/jam. Di tanjakan ceritanya beda.",
     "published_at": "2026-12-22T17:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-road-vs-gravel.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-road-vs-gravel.png",
+    "lang": "id",
+    "en": {
+      "title": "Road Bike or Gravel Bike? Data From 171 Rides on Both",
+      "excerpt": "On paper my road bike is 1.2 km/h faster. Match the time periods and the gap on flat roads shrinks to 0.3 km/h. Climbs tell a different story.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-road-vs-gravel-en.png"
+    }
   },
   {
     "slug": "moving-time-vs-elapsed-time-strava",
@@ -101,7 +173,13 @@
     "excerpt": "Saya keluar bersepeda 446 jam tahun ini, tapi hanya 309 jam yang bergerak. Beda dua waktu di Strava, dan kapan memakai yang mana.",
     "published_at": "2026-12-22T16:40:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-moving-vs-elapsed.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-moving-vs-elapsed.png",
+    "lang": "id",
+    "en": {
+      "title": "Moving Time vs Elapsed Time: I Spent 137 Hours Stopped",
+      "excerpt": "I was out on the bike for 446 hours this year, but only 309 of them were moving. How Strava's two times differ, and when to use which.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-moving-vs-elapsed-en.png"
+    }
   },
   {
     "slug": "setahun-gowes-makin-cepat",
@@ -109,7 +187,13 @@
     "excerpt": "Sepeda yang sama, rute yang mirip, 110 gowes. Kecepatan rata-rata saya naik dari 21,7 ke 24,1 km/jam, dengan heart rate yang tetap di sekitar 140.",
     "published_at": "2026-12-22T16:30:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-makin-cepat.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-makin-cepat.png",
+    "lang": "id",
+    "en": {
+      "title": "Did a Year of Cycling Make Me Faster? Here Is the Data",
+      "excerpt": "Same bike, similar routes, 110 rides. My average speed rose from 21.7 to 24.1 km/h, with my heart rate holding at around 140.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-makin-cepat-en.png"
+    }
   },
   {
     "slug": "aktivitas-strava-dobel",
@@ -117,7 +201,13 @@
     "excerpt": "Sembilan gowes saya tercatat dua kali di Strava. Cara menemukannya, kenapa bisa terjadi, dan seberapa jauh ia merusak statistik setahun.",
     "published_at": "2026-12-22T16:20:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-aktivitas-dobel.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-aktivitas-dobel.png",
+    "lang": "id",
+    "en": {
+      "title": "Duplicate Strava Activities: I Had 375 km Too Many and Didn't Know",
+      "excerpt": "Nine of my rides were recorded twice on Strava. How to find duplicates, why they happen, and how badly they distort a year of stats.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-aktivitas-dobel-en.png"
+    }
   },
   {
     "slug": "kilas-balik-gowes-2026",
@@ -125,7 +215,13 @@
     "excerpt": "Tahun penuh pertama saya bersepeda, dalam angka: 177 kali gowes, 47.193 meter tanjakan, lima gowes di atas 100 km, dan hanya lima minggu yang kosong.",
     "published_at": "2026-12-22T15:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-gowes-2026.png"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-gowes-2026.png",
+    "lang": "id",
+    "en": {
+      "title": "My 2026 in Cycling: 6,844 km, 171 Days and Top 2% on Strava",
+      "excerpt": "My first full year of cycling in numbers: 177 rides, 47,193 metres of climbing, five rides over 100 km, and only five empty weeks.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-gowes-2026.png"
+    }
   },
   {
     "slug": "barang-yang-perlu-dibeli-setelah-punya-sepeda",
@@ -133,7 +229,13 @@
     "excerpt": "Setelah sepedanya ada, yang Anda butuhkan untuk mulai gowes dengan aman kira-kira Rp1,5–2 juta. Daftar per prioritas, dengan harga yang benar-benar saya bayar dari sekitar 170 barang.",
     "published_at": "2026-09-24T13:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-belanja-sepeda.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-belanja-sepeda.svg",
+    "lang": "id",
+    "en": {
+      "title": "What to Buy After Getting a Bike: A Checklist With Real Prices",
+      "excerpt": "Once you have the bike, you need roughly Rp1.5 to 2 million to start riding safely. A list by priority, with prices I really paid across about 170 items.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-belanja-sepeda-en.svg"
+    }
   },
   {
     "slug": "segment-pr-kom-strava",
@@ -141,7 +243,13 @@
     "excerpt": "Papan peringkat segment adalah angka paling tidak bisa dipercaya di Strava, dan PR Anda sendiri adalah yang paling berguna. Apa arti masing-masing istilah, dan kenapa membandingkan diri dengan orang lain di sana sering menyesatkan.",
     "published_at": "2026-07-31T07:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-segment-kom.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-segment-kom.svg",
+    "lang": "id",
+    "en": {
+      "title": "Strava Segments, PR, KOM and Local Legend: What's the Difference?",
+      "excerpt": "Segment leaderboards are the least trustworthy numbers on Strava, and your own PR is the most useful. What each term means, and why comparing often misleads.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-segment-kom-en.svg"
+    }
   },
   {
     "slug": "bike-fit-road-gravel-mtb",
@@ -149,7 +257,13 @@
     "excerpt": "Tinggi sadel Anda ditentukan kaki Anda, jadi ia hampir sama di semua sepeda. Yang berubah adalah bagian depan. Kenapa target sudut badan berbeda per jenis sepeda, dan apa yang bisa disalin antar sepeda.",
     "published_at": "2026-07-31T06:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-fit-jenis-sepeda.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-fit-jenis-sepeda.svg",
+    "lang": "id",
+    "en": {
+      "title": "Bike Fit for Road, Gravel and MTB: What Changes and What Doesn't",
+      "excerpt": "Your legs set your saddle height, so it's nearly the same on every bike. The front end is what changes. Why torso targets differ, and what you can copy.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-fit-jenis-sepeda-en.svg"
+    }
   },
   {
     "slug": "kadens-bersepeda-yang-ideal",
@@ -157,7 +271,13 @@
     "excerpt": "Semua orang mengutip 90 rpm. Penelitiannya jauh lebih berantakan dari itu. Apa yang benar-benar dipengaruhi kadens, kenapa kadens rendah membebani lutut, dan cara menemukan angka Anda tanpa memaksakan angka orang lain.",
     "published_at": "2026-07-31T05:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-kadens.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-kadens.svg",
+    "lang": "id",
+    "en": {
+      "title": "Ideal Cycling Cadence: The Right Number Is Really Your Own",
+      "excerpt": "Everyone quotes 90 rpm. The research is far messier. What cadence really affects, why low cadence loads your knees, and how to find your own number.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-kadens-en.svg"
+    }
   },
   {
     "slug": "konsistensi-bersepeda-heatmap-streak",
@@ -165,7 +285,13 @@
     "excerpt": "Empat perjalanan seminggu selama sebulan mengalahkan satu perjalanan raksasa, dan grafik setahun penuh menunjukkannya dalam sekali lihat. Cara membaca heatmap kalender, apa arti streak, dan kapan streak justru merugikan.",
     "published_at": "2026-07-31T04:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-konsistensi.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-konsistensi.svg",
+    "lang": "id",
+    "en": {
+      "title": "Cycling Consistency: What Your Heatmap and Streak Show",
+      "excerpt": "Four rides a week for a month beat one giant ride, and a full-year chart shows it at a glance. How to read a calendar heatmap, and when streaks do harm.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-konsistensi-en.svg"
+    }
   },
   {
     "slug": "aman-connect-strava-ke-aplikasi-pihak-ketiga",
@@ -173,7 +299,13 @@
     "excerpt": "Setiap aplikasi analitik Strava meminta akses ke seluruh riwayat aktivitas Anda, termasuk yang privat. Lima pertanyaan untuk menilai apakah sebuah aplikasi layak diberi akses itu, dan cara mencabutnya.",
     "published_at": "2026-07-31T03:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-privasi-strava.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-privasi-strava.svg",
+    "lang": "id",
+    "en": {
+      "title": "Is It Safe to Connect Strava to Third-Party Apps?",
+      "excerpt": "Every Strava analytics app asks for your full activity history, private ones included. Five questions to judge if an app deserves it, and how to revoke it.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-privasi-strava-en.svg"
+    }
   },
   {
     "slug": "belajar-aksara-bali-dari-nol",
@@ -181,7 +313,13 @@
     "excerpt": "Kebanyakan orang berhenti di minggu pertama karena mulai dari tabel aksara. Urutan belajar yang lebih masuk akal, apa saja yang sebenarnya perlu dikuasai, dan berapa lama sampai bisa membaca papan nama.",
     "published_at": "2026-07-31T02:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-belajar-aksara.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-belajar-aksara.svg",
+    "lang": "id",
+    "en": {
+      "title": "Learn Balinese Script from Scratch: An Order That Makes Sense",
+      "excerpt": "Most people quit in week one because they start with the character table. A better learning order, what to master, and how long until you can read signs.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-belajar-aksara-en.svg"
+    }
   },
   {
     "slug": "cara-membuat-story-strava",
@@ -189,7 +327,13 @@
     "excerpt": "Gambar bagikan bawaan Strava selalu terlihat sama, dan tidak bisa diubah banyak. Cara membuat kartu aktivitas 1080x1920 dengan tata letak, warna, dan statistik pilihan Anda sendiri — termasuk latar transparan untuk ditempel di atas foto.",
     "published_at": "2026-07-31T01:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-story-strava.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-story-strava.svg",
+    "lang": "id",
+    "en": {
+      "title": "How to Make a Strava Story for Instagram That Isn't Boring",
+      "excerpt": "Strava's share images always look the same. Make a 1080x1920 activity card with your own layout, colors and stats, even with a transparent background.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-story-strava-en.svg"
+    }
   },
   {
     "slug": "eddington-number-bersepeda",
@@ -197,7 +341,13 @@
     "excerpt": "Total jarak bisa dikarang oleh satu perjalanan heroik setahun sekali. Eddington number tidak bisa. Satu angka yang mengukur konsistensi, kenapa ia makin sulit dinaikkan, dan cara menghitungnya.",
     "published_at": "2026-07-30T15:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-eddington.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-eddington.svg",
+    "lang": "id",
+    "en": {
+      "title": "Eddington Number in Cycling: More Honest Than Total Distance",
+      "excerpt": "One heroic ride a year can inflate total distance. It can't inflate your Eddington number. What it measures, why it gets harder to raise, how to calculate it.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-eddington-en.svg"
+    }
   },
   {
     "slug": "cara-membaca-data-strava",
@@ -205,7 +355,13 @@
     "excerpt": "Strava menampilkan puluhan angka per aktivitas, dan sebagian besar tidak memberi tahu apa pun yang berguna. Mana yang benar-benar penting, mana yang menyesatkan, dan apa yang tidak ditampilkan sama sekali.",
     "published_at": "2026-07-30T14:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-baca-strava.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-baca-strava.svg",
+    "lang": "id",
+    "en": {
+      "title": "How to Read Your Strava Data (and Which Numbers Really Matter)",
+      "excerpt": "Strava shows dozens of numbers per activity, and most tell you nothing useful. Which ones really matter, which mislead, and what isn't shown at all.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-baca-strava-en.svg"
+    }
   },
   {
     "slug": "zona-latihan-bersepeda-heart-rate-ftp",
@@ -213,7 +369,13 @@
     "excerpt": "Zona adalah cara menerjemahkan angka mentah menjadi keputusan latihan. Bedanya zona heart rate dan zona power, cara menentukan FTP, dan kenapa hampir semua orang menghabiskan waktu di zona yang salah.",
     "published_at": "2026-07-30T13:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-zona-latihan.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-zona-latihan.svg",
+    "lang": "id",
+    "en": {
+      "title": "Cycling Training Zones Explained: Heart Rate, Power and FTP",
+      "excerpt": "Zones turn raw numbers into training decisions. How heart rate and power zones differ, how to find your FTP, and why most riders train in the wrong zone.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-zona-latihan-en.svg"
+    }
   },
   {
     "slug": "menulis-nama-dalam-aksara-bali",
@@ -221,7 +383,13 @@
     "excerpt": "Mengetik nama ke konverter butuh sepuluh detik. Memastikan hasilnya benar butuh sedikit lebih lama — terutama kalau nama Anda mengandung huruf e, atau huruf yang tidak dimiliki aksara Bali sama sekali.",
     "published_at": "2026-07-30T12:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-nama-aksara.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-nama-aksara.svg",
+    "lang": "id",
+    "en": {
+      "title": "How to Write Your Name in Balinese Script",
+      "excerpt": "Typing a name into a converter takes ten seconds. Checking it takes a bit longer, especially if it has an e or a letter Balinese script doesn't have at all.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-nama-aksara-en.svg"
+    }
   },
   {
     "slug": "posisi-cleat-sepeda-yang-benar",
@@ -229,7 +397,13 @@
     "excerpt": "Cleat punya tiga sumbu penyetelan, dan hampir semua orang hanya menyetel satu. Maju-mundur, rotasi, dan kiri-kanan — apa pengaruh masing-masing, dan kenapa ini satu-satunya bagian yang tidak bisa dicek dari video samping.",
     "published_at": "2026-07-30T11:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-posisi-cleat.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-posisi-cleat.svg",
+    "lang": "id",
+    "en": {
+      "title": "Correct Bike Cleat Position: The Three Axes You Need to Adjust",
+      "excerpt": "Cleats adjust on three axes, and almost everyone sets only one. What fore-aft, rotation and side-to-side each do, and why side-on video can't check them.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-posisi-cleat-en.svg"
+    }
   },
   {
     "slug": "pantat-sakit-saat-bersepeda",
@@ -237,7 +411,13 @@
     "excerpt": "Pegal di minggu-minggu pertama itu wajar. Nyeri yang menetap, lecet, atau kebas tidak. Bedanya penting, dan sebagian besar solusinya bukan sadel yang lebih empuk.",
     "published_at": "2026-07-30T10:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-pantat-sakit.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-pantat-sakit.svg",
+    "lang": "id",
+    "en": {
+      "title": "Saddle Soreness from Cycling: What's Normal and How to Fix It",
+      "excerpt": "Soreness in the first few weeks is normal. Lasting pain, chafing or numbness isn't. The difference matters, and the fix usually isn't a softer saddle.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-pantat-sakit-en.svg"
+    }
   },
   {
     "slug": "ukuran-sepeda-sesuai-tinggi-badan",
@@ -245,7 +425,13 @@
     "excerpt": "Tabel ukuran frame memberi Anda titik awal, bukan jawaban. Inseam lebih menentukan daripada tinggi badan, reach adalah satu-satunya hal yang tidak bisa diperbaiki setelah membeli, dan dua orang setinggi sama bisa butuh ukuran berbeda.",
     "published_at": "2026-07-30T09:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-ukuran-sepeda.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-ukuran-sepeda.svg",
+    "lang": "id",
+    "en": {
+      "title": "Bike Size by Height (and Why That Chart Is Often Wrong)",
+      "excerpt": "A frame size chart is a starting point, not an answer. Inseam matters more than height, and reach is the one thing you can't fix after buying.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-ukuran-sepeda-en.svg"
+    }
   },
   {
     "slug": "sakit-punggung-dan-leher-saat-bersepeda",
@@ -253,7 +439,13 @@
     "excerpt": "Kalau punggung bawah dan leher Anda protes setelah satu jam, jangkauan ke setang biasanya tersangka pertama. Tiga sudut yang menunjukkannya, penyetelan yang murah untuk dicoba lebih dulu, dan bagian yang bukan salah sepeda.",
     "published_at": "2026-07-30T08:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-punggung-leher.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-punggung-leher.svg",
+    "lang": "id",
+    "en": {
+      "title": "Back and Neck Pain When Cycling: It's Usually Your Reach",
+      "excerpt": "If your lower back and neck protest after an hour, suspect your reach first. Three angles that show it, cheap fixes to try, and what isn't the bike's fault.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-punggung-leher-en.svg"
+    }
   },
   {
     "slug": "nyeri-lutut-saat-bersepeda",
@@ -261,7 +453,13 @@
     "excerpt": "Letak nyerinya menunjukkan arah penyetelan: depan lutut mengarah ke satu hal, belakang lutut ke hal lain. Panduan membaca petunjuk itu — dan batas jelas kapan berhenti menebak dan menemui fisioterapis.",
     "published_at": "2026-07-30T07:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-nyeri-lutut.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-nyeri-lutut.svg",
+    "lang": "id",
+    "en": {
+      "title": "Knee Pain When Cycling: What's Usually Wrong with Your Position",
+      "excerpt": "Where your knee hurts hints at what to adjust: front points one way, back another. How to read the clues, and when to stop guessing and see a physio.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-nyeri-lutut-en.svg"
+    }
   },
   {
     "slug": "tinggi-sadel-sepeda-yang-benar",
@@ -269,7 +467,13 @@
     "excerpt": "Rumus inseam memberi Anda titik awal, bukan jawaban. Yang menentukan adalah sudut lutut di titik terbawah kayuhan. Cara mengukurnya, tanda-tanda sadel terlalu tinggi dan terlalu rendah, dan cara menyetel tanpa kehilangan jejak.",
     "published_at": "2026-07-30T06:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tinggi-sadel.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tinggi-sadel.svg",
+    "lang": "id",
+    "en": {
+      "title": "Correct Bike Saddle Height: How to Measure It and Signs It's Wrong",
+      "excerpt": "The inseam formula is only a starting point. Knee angle at the bottom of the stroke decides. How to measure it, signs of too high or low, and how to adjust.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-tinggi-sadel-en.svg"
+    }
   },
   {
     "slug": "bike-fitting-cek-sendiri-dari-video",
@@ -277,7 +481,13 @@
     "excerpt": "Bike fitting adalah menyesuaikan sepeda ke tubuh Anda, bukan sebaliknya. Empat sudut yang diukur seorang fitter, cara merekam video yang layak dibaca, dan batas jelas dari mengecek sendiri.",
     "published_at": "2026-07-30T05:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bike-fitting.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bike-fitting.svg",
+    "lang": "id",
+    "en": {
+      "title": "What Is Bike Fitting, and How to Check Your Own Fit from Video",
+      "excerpt": "Bike fitting adjusts the bike to your body, not the reverse. Four angles a fitter measures, how to film a usable video, and the limits of checking yourself.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-bike-fitting-en.svg"
+    }
   },
   {
     "slug": "aksara-bali-jadi-kotak-di-hp",
@@ -285,7 +495,13 @@
     "excerpt": "Kotak-kotak kosong itu bukan berarti teksnya rusak — perangkat Anda hanya belum punya fontnya. Penjelasan singkat soal Unicode, font warisan seperti Bali Simbar, dan cara memastikan tulisan Anda bertahan.",
     "published_at": "2026-07-30T03:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-aksara-kotak.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-aksara-kotak.svg",
+    "lang": "id",
+    "en": {
+      "title": "Balinese Script Showing as Boxes? Here's Why",
+      "excerpt": "Empty boxes don't mean the text is broken. Your device just lacks the font. A short guide to Unicode, legacy fonts like Bali Simbar, and making your text last.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-aksara-kotak-en.svg"
+    }
   },
   {
     "slug": "cara-translate-latin-ke-aksara-bali",
@@ -293,7 +509,13 @@
     "excerpt": "Panduan singkat mengubah tulisan Latin ke Aksara Bali lewat browser: langkahnya, empat kesalahan yang paling sering muncul, dan cara memeriksa hasilnya sebelum dipakai.",
     "published_at": "2026-07-30T02:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-latin-ke-aksara.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-latin-ke-aksara.svg",
+    "lang": "id",
+    "en": {
+      "title": "How to Translate Latin to Balinese Script Online",
+      "excerpt": "How to convert Latin text to Balinese script in your browser: the steps, the four most common mistakes, and how to check the result before you use it.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-latin-ke-aksara-en.svg"
+    }
   },
   {
     "slug": "how-a-balinese-script-translator-works",
@@ -301,7 +523,8 @@
     "excerpt": "A Balinese script generator looks like one text box and a bit of magic. It is really a chain of small decisions about vowels, stacked consonants, and the sounds Latin cannot spell. Here is what happens between what you type and the aksara you get back.",
     "published_at": "2026-07-30T01:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-script-translator.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-script-translator.svg",
+    "lang": "en"
   },
   {
     "slug": "half-my-bike-budget-went-to-the-groupset",
@@ -309,7 +532,8 @@
     "excerpt": "The GRX 820 is smoother, more refined, and far easier to find parts for — I understand why people like it. But next to a Sensah Empire Pro at a fraction of the price, I still do not think it earned the premium.",
     "published_at": "2026-07-29T03:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-groupset-regret.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-groupset-regret.svg",
+    "lang": "en"
   },
   {
     "slug": "the-hidden-cost-of-owning-a-bicycle",
@@ -317,7 +541,8 @@
     "excerpt": "Ask what a bike costs and you get one number. After months of tracking every cycling purchase, I found the bike itself is only part of it — the rest hides in upgrades, maintenance, tools, shipping and the small parts you buy again and again.",
     "published_at": "2026-07-29T02:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-hidden-cost-bicycle.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-hidden-cost-bicycle.svg",
+    "lang": "en"
   },
   {
     "slug": "building-my-dream-gravel-bike",
@@ -325,7 +550,8 @@
     "excerpt": "I wanted to understand every component rather than buy a bike off the shelf, so I built one from parts — and bought the tools to service it myself. Here is the full Rp25.5 million breakdown, and the part of the bill that surprised me.",
     "published_at": "2026-07-29T01:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-gravel-bike.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-gravel-bike.svg",
+    "lang": "en"
   },
   {
     "slug": "tradisi-yang-bertahan-harus-berani-berubah",
@@ -333,7 +559,13 @@
     "excerpt": "Banten kini bercampur plastik dan styrofoam, dan alam tak bisa menerima apa pun tanpa batas. Tradisi yang kuat bukan yang menolak perubahan, tetapi yang menjaga nilai intinya — termasuk membersihkan alam setelah ritual.",
     "published_at": "2026-07-18T03:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tradisi.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tradisi.svg",
+    "lang": "id",
+    "en": {
+      "title": "Balinese Traditions That Last Must Dare to Change",
+      "excerpt": "Balinese offerings now mix in plastic and styrofoam, and nature has limits. A strong tradition keeps its core values, including cleaning up after the ritual.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-tradisi-en.svg"
+    }
   },
   {
     "slug": "bali-tidak-kehabisan-tanah",
@@ -341,6 +573,12 @@
     "excerpt": "Bali tidak kehabisan tanah — kita kehabisan cara berpikir. Kita terus membangun ke samping dan memakan sawah, padahal kita hidup di pulau yang tak bisa diperluas.",
     "published_at": "2026-07-18T00:00:00.000Z",
     "source": null,
-    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bali-tanah.svg"
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-bali-tanah.svg",
+    "lang": "id",
+    "en": {
+      "title": "Bali Isn't Running Out of Land. We're Running Out of Ways to Think.",
+      "excerpt": "Bali isn't running out of land. We're running out of ways to think. We keep building sideways and eating up rice fields on an island that can't be expanded.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-bali-tanah-en.svg"
+    }
   }
 ]
