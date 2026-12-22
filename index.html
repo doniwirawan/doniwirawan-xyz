@@ -519,6 +519,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="leg-title display" id="snorkeling-title" data-split>Snorkeling</h2>
         <p class="leg-sub">I also snorkel. So far: the Gili Islands, Amed, Labuan Amuk and Menjangan, my favorite.</p>
       </header>
+      <figure class="reef-map" data-reef-map>
+        <div class="reef-stage">
+          <img class="reef-poster" src="/images/snorkeling-map.webp" alt="Relief map of Bali and Lombok with four snorkeling spots marked: Menjangan off northwest Bali, Amed on the east coast, Labuan Amuk in the southeast, and the Gili Islands off northwest Lombok" width="1800" height="900" loading="lazy">
+          <canvas aria-hidden="true"></canvas>
+          <div class="reef-pins" aria-hidden="true">
+            <div class="reef-pin is-favorite" data-pin="menjangan"><span>Menjangan <i>my favorite</i></span></div>
+            <div class="reef-pin" data-pin="amed"><span>Amed</span></div>
+            <div class="reef-pin" data-pin="amuk"><span>Labuan Amuk</span></div>
+            <div class="reef-pin" data-pin="gili"><span>Gili Islands</span></div>
+          </div>
+        </div>
+        <div class="reef-controls" role="group" aria-label="Map view">
+          <button class="btn" type="button" data-spot="all" aria-pressed="true">Whole map</button>
+          <button class="btn" type="button" data-spot="menjangan" aria-pressed="false">Menjangan</button>
+          <button class="btn" type="button" data-spot="amed" aria-pressed="false">Amed</button>
+          <button class="btn" type="button" data-spot="amuk" aria-pressed="false">Labuan Amuk</button>
+          <button class="btn" type="button" data-spot="gili" aria-pressed="false">Gili Islands</button>
+          <button class="btn" type="button" data-turn>Turn the map</button>
+        </div>
+        <figcaption>
+          Bali and Lombok with the sea floor between them, drawn six times taller than life.
+          <span class="reef-hint">Drag to turn it.</span>
+          Elevation: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a>
+          (SRTM, GMTED2010, ETOPO1).
+        </figcaption>
+      </figure>
       <div class="reef">
         <figure><img src="/images/snorkeling-1-1800.webp" srcset="/images/snorkeling-1-900.webp 900w, /images/snorkeling-1-1800.webp 1800w" sizes="(min-width: 1024px) 85vw, 100vw" alt="Coral slope with small orange fish, dropping off into deep blue water" width="1800" height="1012" loading="lazy"></figure>
         <figure><img src="/images/snorkeling-2-1800.webp" srcset="/images/snorkeling-2-900.webp 900w, /images/snorkeling-2-1800.webp 1800w" sizes="(min-width: 1024px) 85vw, 100vw" alt="Yellow and brown coral reef under a cloud of small fish in clear blue water" width="1800" height="1012" loading="lazy"></figure>
@@ -911,6 +937,7 @@ fetch('/api/reading')
 <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/js/vendor/lenis.min.js" defer></script>
 <script src="/js/motion.js" defer></script>
+<script src="/js/reef-map.js" defer></script>
 <script defer src="/js/views.js"></script>
 </body>
 </html>

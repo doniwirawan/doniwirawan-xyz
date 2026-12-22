@@ -463,6 +463,44 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 
 /* ── snorkeling (11:15): first photo full width, the rest in pairs ── */
 #snorkeling-title { font-size: clamp(52px, 11vw, 168px); }
+.reef-map { margin: 0 0 clamp(48px, 7vw, 88px); }
+.reef-stage { position: relative; aspect-ratio: 2 / 1; overflow: clip; }
+.reef-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reef-stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  touch-action: pan-y; cursor: grab;
+}
+.reef-stage canvas:active { cursor: grabbing; }
+.reef-stage canvas, .reef-pins, .reef-controls, .reef-hint { display: none; }
+.reef-map.is-live .reef-poster { visibility: hidden; }
+.reef-map.is-live canvas, .reef-map.is-live .reef-pins { display: block; }
+.reef-map.is-live .reef-hint { display: inline; }
+.reef-map.is-live .reef-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.reef-controls [aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.reef-pins { position: absolute; inset: 0; pointer-events: none; }
+/* The map keeps one palette in both themes, so its labels do too. */
+.reef-pin { position: absolute; left: 0; top: 0; }
+.reef-pin[hidden] { display: none; }
+.reef-pin::before {
+  content: ''; position: absolute; left: -1px; top: 0; width: 2px; height: var(--stem, 0);
+  background: var(--dusk-ink);
+}
+.reef-pin span {
+  position: absolute; left: -1px; bottom: 0; padding: 5px 10px; white-space: nowrap;
+  background: var(--dusk); color: var(--dusk-ink); font: 600 15px/1.3 var(--text);
+}
+.reef-pin.is-left span { left: auto; right: -1px; }
+.reef-pin i { font: italic 400 16px/1 var(--serif); color: #ff6a2b; }
+.reef-pin.is-favorite::before { background: #ff6a2b; }
+.reef-pin.is-on { z-index: 1; }
+.reef-map figcaption { margin-top: 16px; max-width: 640px; font-size: 15px; color: var(--mute); }
+.reef-map figcaption a { color: var(--ink); }
+@media (max-width: 640px) {
+  .reef-stage { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--gutter)); }
+  .reef-pin span { padding: 3px 7px; font-size: 13px; }
+  .reef-pin i { display: none; }
+  .reef-pins:has(.is-on) .reef-pin:not(.is-on) { visibility: hidden; }
+}
 .reef { display: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.4vw, 20px); }
 .reef figure { margin: 0; }
 .reef img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }

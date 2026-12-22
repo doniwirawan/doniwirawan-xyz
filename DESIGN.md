@@ -44,9 +44,13 @@ GSAP 3.13 + ScrollTrigger, Lenis 1.3.4 as the only smooth-scroll engine (vendore
 `js/vendor/`). Hero intro: sun rises, name lines unmask, portrait settles, aksara wipes in.
 Nav, statement and CTAs are never hidden. Section titles reveal word by word. Route line and
 photo parallax are scrubbed. Under `prefers-reduced-motion` nothing animates and Lenis is off.
-No Three.js: Ascent's public API has aggregates only, so a 3D scene would be decoration.
+The snorkeling map (`js/reef-map.js`) is the one 3D scene: raw WebGL2, no library, drawn only when
+something changes. It rises from a flat chart once, then moves only when asked. No Three.js elsewhere: Ascent's public API has aggregates only, so a 3D scene would be decoration.
 
 ## Asset provenance
 All photos and logos are Doni's own (already in `images/`). Screenshots are of Doni's apps.
 Apps without a screenshot (Bike Fit, SPMB) show their logo on a plate, not a fake UI.
+Snorkeling map: `images/snorkeling-terrain.png`, 560x238 grid (114.38-116.76 E, 7.98-8.98 S) from Mapzen
+Terrain Tiles, z10. The channel south of Menjangan was reopened by hand; the source smooths it into land.
+`images/snorkeling-map.webp` is a still of the map, shown when WebGL2 is unavailable.
 Live numbers: Ascent public stats API, Goodreads via `/api/reading`, posts from `data/`.
