@@ -65,7 +65,7 @@ Ada lima gowes yang jaraknya lewat 100 km dalam sekali jalan. Ini daftarnya, dit
 
 **Besakih** adalah pertama kalinya saya menanjak lebih dari 1.000 meter. Rasanya sulit, dan saya sempat mau menyerah karena panas banget. Judulnya memang "Overcast Odyssey", tapi yang saya ingat panasnya.
 
-Ke **Kintamani** tanggal 3 Oktober saya pakai sepeda gravel. Bannya lebih besar, jadi butuh lebih banyak watt. Tapi saya tidak menyesal.
+Ke **Kintamani** tanggal 3 Oktober saya pilih sepeda gravel karena lebih ringan. Bannya 40C, jadi butuh lebih banyak watt. Tapi saya tidak menyesal. Ke sana saya memang sukanya bareng teman.
 
 Oktober akhirnya jadi bulan dengan tanjakan terbanyak, 6.316 meter. Lebih dari setengahnya datang dari dua gowes saja: Kintamani dan Batur.
 
