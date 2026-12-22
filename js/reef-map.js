@@ -14,13 +14,13 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var ASPECT = 1734 / 736;   // map width over height; height is 1 unit, about 111 km
-  var TALL = 6 / 111000;     // metres to units, drawn 6 times taller than life
+  var TALL = 2.5 / 111000;   // metres to units, drawn 2.5 times taller than life
   // u, v: position on the grid. stem: pin height. side: where the label hangs.
   var SPOTS = {
-    menjangan: { u: .0590, v: .1139, stem: .17, side: 'right' },
-    amed: { u: .5385, v: .3560, stem: .25, side: 'right' },
-    amuk: { u: .4745, v: .5380, stem: .10, side: 'left' },
-    gili: { u: .7048, v: .3708, stem: .13, side: 'right' }
+    menjangan: { u: .0590, v: .1139, stem: .10, side: 'right' },
+    amed: { u: .5385, v: .3560, stem: .13, side: 'left' },
+    amuk: { u: .4745, v: .5380, stem: .07, side: 'left' },
+    gili: { u: .7048, v: .3708, stem: .09, side: 'right' }
   };
   var pins = Object.keys(SPOTS).map(function (id) {
     var s = SPOTS[id];
@@ -33,8 +33,8 @@
     'float at(ivec2 p){ vec3 c = texelFetch(map, clamp(p, ivec2(0), grid - 1), 0).rgb; return floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5) - 4000.; }' +
     'void main(){ int w = grid.x + 2; ivec2 q = ivec2(gl_VertexID % w, gl_VertexID / w) - 1; ivec2 p = clamp(q, ivec2(0), grid - 1);' +
     'wall = q == p ? 0. : 1.; h = at(p); float cell = 2. * ' + (111000 * ASPECT).toFixed(1) + ' / float(grid.x);' +
-    'n = normalize(vec3((at(p - ivec2(1,0)) - at(p + ivec2(1,0))) * 6. / cell, 1., (at(p - ivec2(0,1)) - at(p + ivec2(0,1))) * 6. / cell));' +
-    'vec2 uv = vec2(p) / vec2(grid - 1) - .5; float y = wall > .5 ? -.2 : h * ' + TALL.toFixed(9) + ' * rise;' +
+    'n = normalize(vec3((at(p - ivec2(1,0)) - at(p + ivec2(1,0))) * 2.5 / cell, 1., (at(p - ivec2(0,1)) - at(p + ivec2(0,1))) * 2.5 / cell));' +
+    'vec2 uv = vec2(p) / vec2(grid - 1) - .5; float y = wall > .5 ? -.12 : h * ' + TALL.toFixed(9) + ' * rise;' +
     'gl_Position = vp * vec4(uv.x * ' + ASPECT.toFixed(5) + ', y, uv.y, 1.); }';
   var FRAG = '#version 300 es\n' +
     'precision highp float; in float h; in float wall; in vec3 n; out vec4 color;' +

@@ -45,7 +45,7 @@ GSAP 3.13 + ScrollTrigger, Lenis 1.3.4 as the only smooth-scroll engine (vendore
 Nav, statement and CTAs are never hidden. Section titles reveal word by word. Route line and
 photo parallax are scrubbed. Under `prefers-reduced-motion` nothing animates and Lenis is off.
 The snorkeling map (`js/reef-map.js`) is the one 3D scene: raw WebGL2, no library, drawn only when
-something changes. It rises from a flat chart once, then moves only when asked. No Three.js elsewhere: Ascent's public API has aggregates only, so a 3D scene would be decoration.
+something changes. Heights are 2.5 times life size: enough to read, not a fantasy range. It rises from a flat chart once, then moves only when asked. No Three.js elsewhere: Ascent's public API has aggregates only, so a 3D scene would be decoration.
 
 ## Asset provenance
 All photos and logos are Doni's own (already in `images/`). Screenshots are of Doni's apps.
