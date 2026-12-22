@@ -501,6 +501,13 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
   .reef-pin i { display: none; }
   .reef-pins:has(.is-on) .reef-pin:not(.is-on) { visibility: hidden; }
 }
+.reef-story { display: grid; gap: clamp(32px, 6vw, 88px); margin-bottom: clamp(48px, 7vw, 88px); }
+@media (min-width: 900px) { .reef-story { grid-template-columns: 7fr 5fr; align-items: start; } }
+.reef-notes { margin: 0; border-top: 1px solid var(--line-strong); }
+.reef-notes div { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.reef-notes dt { font: 600 19px/1.3 var(--text); }
+.reef-notes dd { margin: 4px 0 0; color: var(--soft); }
+.reef-credit { margin: 16px 0 0; font-size: 15px; color: var(--mute); }
 .reef { display: grid; grid-template-columns: 1fr; gap: clamp(8px, 1.4vw, 20px); }
 .reef figure { margin: 0; }
 .reef img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
