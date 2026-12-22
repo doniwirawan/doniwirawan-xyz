@@ -1,5 +1,53 @@
 [
   {
+    "slug": "tidur-stres-dan-gowes",
+    "title": "855 Malam Tidur, Stres, dan Gowes: Yang Saya Pelajari dari Data Sendiri",
+    "excerpt": "Gowes membuat tidur saya lebih panjang malam sesudahnya, tapi gowes subuh memotongnya malam sebelumnya. Plus kenapa skor stres di jam tangan hampir tidak bergerak.",
+    "published_at": "2026-12-22T17:10:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-tidur-gowes.png"
+  },
+  {
+    "slug": "road-vs-gravel-data-strava",
+    "title": "Sepeda Road atau Gravel? Data dari 171 Gowes dengan Keduanya",
+    "excerpt": "Road saya lebih cepat 1,2 km/jam di atas kertas. Setelah periodenya disamakan, selisihnya di jalan datar tinggal 0,3 km/jam. Di tanjakan ceritanya beda.",
+    "published_at": "2026-12-22T17:00:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-road-vs-gravel.png"
+  },
+  {
+    "slug": "gowes-pagi-atau-sore",
+    "title": "Gowes Pagi atau Sore? Jawaban dari 174 Gowes Saya",
+    "excerpt": "Sore lebih sering, pagi lebih jauh, dan kecepatannya hampir sama. Data setahun gowes di Bali, dipisah menurut jam berangkat.",
+    "published_at": "2026-12-22T16:50:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-pagi-atau-sore.png"
+  },
+  {
+    "slug": "moving-time-vs-elapsed-time-strava",
+    "title": "Moving Time vs Elapsed Time: 137 Jam Saya Habis untuk Berhenti",
+    "excerpt": "Saya keluar bersepeda 446 jam tahun ini, tapi hanya 309 jam yang bergerak. Beda dua waktu di Strava, dan kapan memakai yang mana.",
+    "published_at": "2026-12-22T16:40:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-moving-vs-elapsed.png"
+  },
+  {
+    "slug": "setahun-gowes-makin-cepat",
+    "title": "Setahun Gowes, Apakah Saya Makin Cepat? Ini Datanya",
+    "excerpt": "Sepeda yang sama, rute yang mirip, 110 gowes. Kecepatan rata-rata saya naik dari 21,7 ke 24,1 km/jam, dengan heart rate yang tetap di sekitar 140.",
+    "published_at": "2026-12-22T16:30:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-makin-cepat.png"
+  },
+  {
+    "slug": "aktivitas-strava-dobel",
+    "title": "Aktivitas Strava Dobel: Saya Kelebihan 375 km Tanpa Sadar",
+    "excerpt": "Sembilan gowes saya tercatat dua kali di Strava. Cara menemukannya, kenapa bisa terjadi, dan seberapa jauh ia merusak statistik setahun.",
+    "published_at": "2026-12-22T16:20:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-aktivitas-dobel.png"
+  },
+  {
     "slug": "kilas-balik-gowes-2026",
     "title": "Kilas Balik Gowes 2026: 6.844 km, 171 Hari, dan Top 2% di Strava",
     "excerpt": "Tahun penuh pertama saya bersepeda, dalam angka: 177 kali gowes, 47.193 meter tanjakan, lima gowes di atas 100 km, dan hanya lima minggu yang kosong.",
