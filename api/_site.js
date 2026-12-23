@@ -44,9 +44,10 @@ export function inLang(post, lang) {
   return en ? { ...post, ...en, lang: 'en', translated: true } : post;
 }
 
-// English versions live under /en; everything else keeps its original address.
+// English is the default at /blog; Indonesian lives under /id.
+export const blogPath = (lang) => (lang === 'id' ? '/id/blog' : '/blog');
 export const postPath = (post) =>
-  `${post.translated ? '/en' : ''}/blog/${encodeURIComponent(post.slug)}`;
+  `${blogPath(post.lang)}/${encodeURIComponent(post.slug)}`;
 
 export function postBySlug(slug) {
   return allPosts().find((p) => p.slug === slug) || null;

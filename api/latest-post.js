@@ -6,7 +6,7 @@
 //
 // Both read data/posts.json, so they update on the next deploy after a post ships.
 
-import { SITE, allPosts } from './_site.js';
+import { SITE, allPosts, inLang, postPath } from './_site.js';
 
 const THEMES = {
   dark: { bg: '#131313', border: '#2b2b2b', text: '#f2f2f2', muted: '#8a8a8a' },
@@ -50,8 +50,9 @@ ${excerpt.map((l, i) => `<text x="25" y="${yEx + i * 19}" font-size="13" fill="$
 }
 
 export default function handler(req, res) {
-  const p = allPosts()[0];
-  if (!p) return res.status(404).end();
+  const newest = allPosts()[0];
+  if (!newest) return res.status(404).end();
+  const p = inLang(newest, 'en');
   // An hour at the edge (a new post is a new deploy, which clears it anyway); the
   // card also gets an hour in GitHub's image proxy, the redirect none in browsers.
   if (req.query.card) {
@@ -60,6 +61,6 @@ export default function handler(req, res) {
     return res.status(200).send(card(p, THEMES[req.query.theme] || THEMES.dark));
   }
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
-  res.setHeader('Location', `${SITE}/blog/${encodeURIComponent(p.slug)}`);
+  res.setHeader('Location', SITE + postPath(p));
   return res.status(302).end();
 }

@@ -8,7 +8,7 @@ import { marked } from 'https://esm.sh/marked@12';
 import DOMPurify from 'https://esm.sh/dompurify@3';
 
 const article = document.getElementById('post');
-const slug = decodeURIComponent(location.pathname.replace(/^(\/en)?\/blog\/?/, '').replace(/\/$/, ''));
+const slug = decodeURIComponent(location.pathname.replace(/^(\/id)?\/blog\/?/, '').replace(/\/$/, ''));
 
 const fmt = (d) => new Date(d).toLocaleDateString('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric'
@@ -24,6 +24,11 @@ if (!slug) {
     const r = await fetch('/data/posts.json');
     if (!r.ok) throw new Error(`posts: ${r.status}`);
     data = (await r.json()).find((p) => p.slug === slug) || null;
+    // English is the default; /id/blog/<slug> is the Indonesian original.
+    if (data && !location.pathname.startsWith('/id/')) {
+      const en = await fetch('/data/posts-en.json');
+      if (en.ok) data = { ...data, ...(await en.json())[slug] };
+    }
   } catch (err) {
     error = err;
   }

@@ -5,11 +5,15 @@
       "includeFiles": "data/**"
     }
   },
+  "redirects": [
+    { "source": "/en/blog", "destination": "/blog", "permanent": true },
+    { "source": "/en/blog/:slug", "destination": "/blog/:slug", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/blog/latest", "destination": "/api/latest-post" },
     { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
-    { "source": "/en/blog/:slug", "destination": "/api/post?slug=:slug&lang=en" },
+    { "source": "/id/blog/:slug", "destination": "/api/post?slug=:slug&lang=id" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ],
   "headers": [

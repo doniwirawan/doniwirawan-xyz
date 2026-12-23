@@ -12,7 +12,7 @@
 // unknown slug falls back to the browser-rendered shell.
 
 import { marked } from 'marked';
-import { SITE, AUTHOR, postBySlug, otherPosts, englishPosts, inLang, postPath, escapeHtml } from './_site.js';
+import { SITE, AUTHOR, postBySlug, otherPosts, englishPosts, inLang, blogPath, postPath, escapeHtml } from './_site.js';
 
 const chrome = {
   head: `<meta charset="utf-8">
@@ -110,13 +110,13 @@ const UI = {
 };
 const ui = (lang) => UI[lang] || UI.en;
 
-// ID | EN. Only on posts that exist in both languages.
+// EN | ID. Only on posts that exist in both languages.
 const langSwitch = (slug, lang) => {
   const link = (code, href, label) =>
     `<a href="${href}" hreflang="${code}" lang="${code}" data-lang="${code}" aria-label="${label}"${code === lang ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`;
   return `      <div class="lang-switch" role="group" aria-label="Bahasa / Language">
-        ${link('id', `/blog/${escapeHtml(slug)}`, 'Bahasa Indonesia')}
-        ${link('en', `/en/blog/${escapeHtml(slug)}`, 'English')}
+        ${link('en', `/blog/${escapeHtml(slug)}`, 'English')}
+        ${link('id', `/id/blog/${escapeHtml(slug)}`, 'Bahasa Indonesia')}
       </div>
 `;
 };
@@ -212,7 +212,7 @@ function faqEntities(md) {
 function render(post, slug, recs = []) {
   const url = SITE + postPath(post);
   const both = Boolean(englishPosts()[slug]);
-  const original = `/blog/${slug}`;
+  const indonesian = `/id/blog/${slug}`;
   const title = `${post.title} — ${AUTHOR}`;
   const cover = post.cover_url || '';
 
@@ -230,10 +230,10 @@ function render(post, slug, recs = []) {
   // The body is written by the site owner alone (RLS lets nobody else near it),
   // so this is the author's own markdown — rendered, not sanitised, the same way
   // any static site generator treats its source.
-  // In an English version, links to other posts go to their English version too.
+  // In an Indonesian post, links to other posts go to their Indonesian version too.
   const article = marked.parse(post.body || '').replace(
     /href="\/blog\/([^"#?]+)/g,
-    (m, s) => (post.translated && englishPosts()[s] ? `href="/en/blog/${s}` : m),
+    (m, s) => (post.lang === 'id' && englishPosts()[s] ? `href="/id/blog/${s}` : m),
   );
 
   // The covers are SVG, which browsers render happily but no social crawler
@@ -259,9 +259,9 @@ function render(post, slug, recs = []) {
     publisher: { '@type': 'Person', name: AUTHOR, url: SITE },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: lang,
-    translationOfWork: post.translated ? { '@id': SITE + original } : undefined,
+    translationOfWork: post.translated ? { '@id': SITE + indonesian } : undefined,
     wordCount,
-    isPartOf: { '@type': 'Blog', '@id': `${SITE}/blog`, name: `${AUTHOR} — Blog` },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE}${blogPath(lang)}`, name: `${AUTHOR} — Blog` },
   };
 
   // Where this page sits, so search results can show the path rather than a
@@ -271,7 +271,7 @@ function render(post, slug, recs = []) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}${post.translated ? '/en' : ''}/blog` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}${blogPath(lang)}` },
       { '@type': 'ListItem', position: 3, name: post.title, item: url },
     ],
   };
@@ -283,9 +283,9 @@ function render(post, slug, recs = []) {
     // A post that ran somewhere else first should credit that copy as the original.
     `<link rel="canonical" href="${escapeHtml(post.canonical_url || url)}">`,
     ...(both ? [
-      `<link rel="alternate" hreflang="id" href="${SITE}${escapeHtml(original)}">`,
-      `<link rel="alternate" hreflang="en" href="${SITE}/en${escapeHtml(original)}">`,
-      `<link rel="alternate" hreflang="x-default" href="${SITE}/en${escapeHtml(original)}">`,
+      `<link rel="alternate" hreflang="en" href="${SITE}/blog/${escapeHtml(slug)}">`,
+      `<link rel="alternate" hreflang="id" href="${SITE}${escapeHtml(indonesian)}">`,
+      `<link rel="alternate" hreflang="x-default" href="${SITE}/blog/${escapeHtml(slug)}">`,
     ] : []),
     `<meta name="author" content="${escapeHtml(AUTHOR)}">`,
     `<meta property="og:type" content="article">`,
@@ -327,7 +327,7 @@ function render(post, slug, recs = []) {
     <div class="post-body">${article}</div>
     ${origin}
     ${post.translated
-    ? `<p class="post-note">I published this in Indonesian first and used AI to translate it into English. <a href="${escapeHtml(original)}" hreflang="id" data-lang="id">Read the Indonesian version</a>.</p>`
+    ? `<p class="post-note">I published this in Indonesian first and used AI to translate it into English. <a href="${escapeHtml(indonesian)}" hreflang="id" data-lang="id">Read the Indonesian version</a>.</p>`
     : `<p class="post-note">How this was written: the thinking, the opinions and the first
     draft are mine. I use AI to tighten the English afterwards — it is my third language,
     and it helps me say what I actually meant.</p>`}
@@ -336,13 +336,13 @@ function render(post, slug, recs = []) {
   return page({
     title, head, body, lang,
     switcher: both ? langSwitch(slug, lang) : '',
-    blogHref: post.translated ? '/en/blog' : '/blog',
+    blogHref: blogPath(lang),
   });
 }
 
 export default async function handler(req, res) {
   const slug = String(req.query?.slug || '').replace(/\/$/, '');
-  const wantsEnglish = req.query?.lang === 'en';
+  const wants = req.query?.lang === 'id' ? 'id' : 'en';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
   if (!slug) {
@@ -359,11 +359,11 @@ export default async function handler(req, res) {
       return res.status(200).send(shell());
     }
 
-    const shown = inLang(post, wantsEnglish ? 'en' : post.lang);
+    const shown = inLang(post, wants);
 
-    // Written in English, so the original address is the English one.
-    if (wantsEnglish && !shown.translated) {
-      res.setHeader('Location', `/blog/${encodeURIComponent(slug)}`);
+    // Only exists in the other language, so send the reader to that address.
+    if ((shown.lang || 'en') !== wants) {
+      res.setHeader('Location', postPath(shown));
       return res.status(302).end();
     }
 

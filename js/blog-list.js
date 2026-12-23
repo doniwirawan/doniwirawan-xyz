@@ -1,6 +1,6 @@
 // The list comes from data/posts-index.json, written when a post is published.
 // It carries no bodies, so this page stays small.
-// Used by /blog and /en/blog; the page's own language picks the version shown.
+// Used by /blog (English) and /id/blog; the page's own language picks the version shown.
 const EN = document.documentElement.lang === 'en';
 const T = EN
   ? { fail: 'Could not load posts right now. Try reloading the page.', none: 'No posts yet.' }
@@ -33,7 +33,7 @@ if (error) {
     const post = translated ? { ...row, ...row.en } : row;
     const card = document.createElement('a');
     card.className = 'post-card';
-    card.href = (translated ? '/en/blog/' : '/blog/') + post.slug;
+    card.href = (post.lang === 'id' && !translated ? '/id/blog/' : '/blog/') + post.slug;
 
     // Every card carries an image. Fall back to the site mark if a post has no
     // cover, or if the cover URL is dead — a broken image would wreck the grid.

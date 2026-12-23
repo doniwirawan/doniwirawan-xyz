@@ -741,8 +741,8 @@ var fmtDate = function (d) {
       var english = window.blogLang !== 'id';
       posts = posts.map(function (p) {
         return english && p.en
-          ? Object.assign({}, p, p.en, { href: '/en/blog/' + p.slug })
-          : Object.assign({ href: '/blog/' + p.slug }, p);
+          ? Object.assign({}, p, p.en, { href: '/blog/' + p.slug })
+          : Object.assign({ href: (p.lang === 'id' ? '/id/blog/' : '/blog/') + p.slug }, p);
       });
       var first = posts[0];
 
@@ -785,7 +785,7 @@ var fmtDate = function (d) {
       });
       var more = document.createElement('div');
       more.className = 'post-list-more';
-      more.innerHTML = '<a class="btn" href="' + (english ? '/en/blog' : '/blog') + '">All ' + posts.length + ' posts</a>';
+      more.innerHTML = '<a class="btn" href="' + (english ? '/blog' : '/id/blog') + '">All ' + posts.length + ' posts</a>';
       col.append(list, more);
 
       box.replaceChildren(feature, col);

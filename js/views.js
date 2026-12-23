@@ -9,8 +9,8 @@
   var path = location.pathname.replace(/\/+$/, '') || '/';
   if (path.indexOf('/admin') === 0) return;
 
-  // Posts live at /blog/<slug>; everything else has no slug of its own.
-  var match = path.match(/^(?:\/en)?\/blog\/(.+)$/);
+  // Posts live at /blog/<slug> and /id/blog/<slug>; everything else has no slug of its own.
+  var match = path.match(/^(?:\/id)?\/blog\/(.+)$/);
 
   // Only where the visitor came from, never the full referring URL.
   var referrer = '';

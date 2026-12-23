@@ -69,21 +69,21 @@
 })();
 
 // Blog language. Clicking ID or EN is remembered, and pages that are not in one
-// language themselves send their blog links to the reader's one. With no choice
-// yet, an Indonesian browser gets Indonesian and everyone else gets English.
+// language themselves send their blog links to the reader's one. Until someone
+// picks ID, everyone gets English, whatever their browser is set to.
 (function () {
   var pref = null;
-  try { pref = localStorage.getItem('blogLang'); } catch (e) { /* private mode */ }
-  if (pref !== 'id' && pref !== 'en') pref = /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
+  try { pref = localStorage.getItem('blogLanguage'); } catch (e) { /* private mode */ }
+  if (pref !== 'id') pref = 'en';
   window.blogLang = pref;
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-lang]');
     if (!a) return;
-    try { localStorage.setItem('blogLang', a.getAttribute('data-lang')); } catch (err) { /* private mode */ }
+    try { localStorage.setItem('blogLanguage', a.getAttribute('data-lang')); } catch (err) { /* private mode */ }
   });
 
-  if (pref === 'en' && !document.documentElement.hasAttribute('data-lang-page')) {
-    document.querySelectorAll('a[href="/blog"]').forEach(function (a) { a.setAttribute('href', '/en/blog'); });
+  if (pref === 'id' && !document.documentElement.hasAttribute('data-lang-page')) {
+    document.querySelectorAll('a[href="/blog"]').forEach(function (a) { a.setAttribute('href', '/id/blog'); });
   }
 })();

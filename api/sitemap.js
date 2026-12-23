@@ -4,12 +4,12 @@
 // JavaScript has no links to follow and would never find a post. This gives it
 // the full list, generated from the same published rows the public can read.
 
-import { SITE, allPosts, englishPosts } from './_site.js';
+import { SITE, allPosts, inLang, postPath } from './_site.js';
 
 const PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/blog', priority: '0.8', changefreq: 'weekly' },
-  { path: '/en/blog', priority: '0.8', changefreq: 'weekly' },
+  { path: '/id/blog', priority: '0.8', changefreq: 'weekly' },
   { path: '/terms', priority: '0.3', changefreq: 'yearly' },
   { path: '/privacy', priority: '0.3', changefreq: 'yearly' },
 ];
@@ -25,9 +25,10 @@ export default async function handler(req, res) {
   let entries = PAGES.map((p) => url({ loc: SITE + p.path, ...p }));
 
   try {
-    const paths = (p) => ['', ...(englishPosts()[p.slug] ? ['/en'] : [])];
-    entries = entries.concat(allPosts().flatMap((p) => paths(p).map((prefix) => url({
-      loc: `${SITE}${prefix}/blog/${encodeURIComponent(p.slug)}`,
+    // The English address, plus the Indonesian one where there is one.
+    const paths = (p) => [...new Set(['en', 'id'].map((lang) => postPath(inLang(p, lang))))];
+    entries = entries.concat(allPosts().flatMap((p) => paths(p).map((path) => url({
+      loc: SITE + path,
       lastmod: (p.updated_at || p.published_at || '').slice(0, 10) || undefined,
       changefreq: 'monthly',
       priority: '0.7',
