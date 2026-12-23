@@ -1,5 +1,5 @@
 // The relief maps: snorkeling spots on Bali and Lombok (sea floor included), and
-// every ride drawn as heat on south and east Bali. Raw WebGL2, no library. The height grid is a PNG (metres + 4000, high byte in
+// every ride drawn as heat on the whole of Bali. Raw WebGL2, no library. The height grid is a PNG (metres + 4000, high byte in
 // red, low byte in green) read straight by the vertex shader.
 //
 // It draws only when something changes. Without WebGL2, or if the context is
@@ -20,12 +20,18 @@
     // Both images come from ride-heatmap.py. Ride starts and ends are cut out of
     // the heat before it is saved, so the file itself does not hold them.
     rides: {
-      terrain: '/images/ride-terrain.png', heat: '/images/ride-heat.png', aspect: 99095 / 93509, metres: 93509, minX: -.5, fit: .5, near: .38, z: .04,
+      // tall 1: true height, no exaggeration. Only the shading is strengthened.
+      terrain: '/images/ride-terrain.png', heat: '/images/ride-heat.png', aspect: 151949 / 97962, metres: 97962, tall: 1,
+      minX: -.6, fit: .56, near: .34, z: .03,
       spots: {
-        kintamani: { u: .4920, v: .2260, ground: 1480, stem: .13, side: 'left' },
-        besakih: { u: .6300, v: .3890, ground: 878, stem: .13, side: 'right' },
-        ubud: { u: .4256, v: .5438, ground: 215, stem: .10, side: 'left' },
-        padangbai: { u: .6978, v: .5724, ground: 9, stem: .08, side: 'right' }
+        kintamani: { u: 0.6848, v: 0.2475, ground: 1508, stem: 0.12, side: 'right' },
+        bedugul: { u: 0.5696, v: 0.2952, ground: 1244, stem: 0.12, side: 'left' },
+        besakih: { u: 0.7732, v: 0.4054, ground: 862, stem: 0.12, side: 'right' },
+        ubud: { u: 0.6399, v: 0.5531, ground: 213, stem: 0.08, side: 'left' },
+        padangbai: { u: 0.8174, v: 0.5804, ground: 6, stem: 0.05, side: 'right' },
+        amlapura: { u: 0.8928, v: 0.4861, ground: 93, stem: 0.1, side: 'right' },
+        tanahlot: { u: 0.5116, v: 0.6782, ground: 11, stem: 0.06, side: 'left' },
+        pandawa: { u: 0.5841, v: 0.9374, ground: 14, stem: 0.06, side: 'left' }
       }
     }
   };
@@ -40,7 +46,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   var ASPECT = map.aspect;
-  var TALL = 2.5 / map.metres;   // metres to units, drawn 2.5 times taller than life
+  var TALL = (map.tall || 2.5) / map.metres;   // metres to units; the snorkeling map is drawn 2.5 times taller than life
   var SPOTS = map.spots;
   var pins = Object.keys(SPOTS).map(function (id) {
     var s = SPOTS[id];

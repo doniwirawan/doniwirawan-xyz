@@ -53,8 +53,8 @@ Apps without a screenshot (Bike Fit, SPMB) show their logo on a plate, not a fak
 Snorkeling map: `images/snorkeling-terrain.png`, 560x238 grid (114.38-116.76 E, 7.98-8.98 S) from Mapzen
 Terrain Tiles, z10. The channel south of Menjangan was reopened by hand; the source smooths it into land.
 `images/snorkeling-map.webp` is a still of the map, shown when WebGL2 is unavailable.
-Ride map: `images/ride-terrain.png`, 600x566 grid (114.88-115.78 E, 8.05-8.89 S), land from z11, sea floor from z10.
+Ride map: `images/ride-terrain.png`, 900x580 grid (114.38-115.76 E, 8.02-8.90 S), true height, land from z11, sea floor from z10.
 `images/ride-heat.png` is 217 rides as a raster (red: rides per road, log scale, capped at 25; green: glow). Each ride
-loses 600-1200 m at both ends and frequent start points are blanked with an off-centre patch. Never commit raw routes.
+loses 600-1200 m at both ends and frequent start points are blanked with an off-centre patch, always the same one as in 23e74aa. Never commit raw routes.
 `images/ride-map.webp` is its still.
 Live numbers: Ascent public stats API, Goodreads via `/api/reading`, posts from `data/`.

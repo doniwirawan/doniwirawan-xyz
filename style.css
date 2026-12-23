@@ -512,7 +512,8 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 .reef-map figcaption a { color: var(--ink); }
 @media (max-width: 640px) {
   .reef-stage { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--gutter)); }
-  .ride-map .reef-stage { aspect-ratio: 1 / 1; }
+  .ride-map .reef-stage { aspect-ratio: 5 / 4; }
+  .reef-pin.is-minor:not(.is-on) { visibility: hidden; }
   .reef-pin span { padding: 3px 7px; font-size: 13px; }
   .reef-pin i { display: none; }
   .reef-pins:has(.is-on) .reef-pin:not(.is-on) { visibility: hidden; }
