@@ -478,6 +478,8 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 #snorkeling-title { font-size: clamp(52px, 11vw, 168px); }
 .reef-map { margin: 0 0 clamp(48px, 7vw, 88px); }
 .reef-stage { position: relative; aspect-ratio: 2 / 1; overflow: clip; }
+.ride-map { margin-top: clamp(48px, 7vw, 88px); }
+.ride-map .reef-stage { aspect-ratio: 8 / 5; }
 .reef-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
 .reef-stage canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -510,6 +512,7 @@ button:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
 .reef-map figcaption a { color: var(--ink); }
 @media (max-width: 640px) {
   .reef-stage { aspect-ratio: 3 / 2; margin-inline: calc(-1 * var(--gutter)); }
+  .ride-map .reef-stage { aspect-ratio: 1 / 1; }
   .reef-pin span { padding: 3px 7px; font-size: 13px; }
   .reef-pin i { display: none; }
   .reef-pins:has(.is-on) .reef-pin:not(.is-on) { visibility: hidden; }

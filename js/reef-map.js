@@ -1,43 +1,63 @@
-// The snorkeling map: Bali and Lombok as a relief model, sea floor included.
-// Raw WebGL2, no library. The height grid is a PNG (metres + 4000, high byte in
+// The relief maps: snorkeling spots on Bali and Lombok (sea floor included), and
+// every ride drawn as heat on south and east Bali. Raw WebGL2, no library. The height grid is a PNG (metres + 4000, high byte in
 // red, low byte in green) read straight by the vertex shader.
 //
 // It draws only when something changes. Without WebGL2, or if the context is
 // lost, the still image already in the HTML stays and the controls stay hidden.
 (function () {
-  var box = document.querySelector('[data-reef-map]');
-  if (!box || !window.IntersectionObserver) return;
+  // aspect: map width over height; height is 1 unit, `metres` long.
+  // u, v: position on the grid. ground: metres above the sea. stem: pin height. side: where the label hangs.
+  var MAPS = {
+    reef: {
+      terrain: '/images/snorkeling-terrain.png', aspect: 1734 / 736, metres: 111000, minX: -.72,
+      spots: {
+        menjangan: { u: .0590, v: .1139, stem: .10, side: 'right' },
+        amed: { u: .5385, v: .3560, stem: .13, side: 'left' },
+        amuk: { u: .4745, v: .5380, stem: .07, side: 'left' },
+        gili: { u: .7048, v: .3708, stem: .09, side: 'right' }
+      }
+    },
+    // Both images come from ride-heatmap.py. Ride starts and ends are cut out of
+    // the heat before it is saved, so the file itself does not hold them.
+    rides: {
+      terrain: '/images/ride-terrain.png', heat: '/images/ride-heat.png', aspect: 99095 / 93509, metres: 93509, minX: -.5, fit: .5, near: .38, z: .04,
+      spots: {
+        kintamani: { u: .4920, v: .2260, ground: 1480, stem: .13, side: 'left' },
+        besakih: { u: .6300, v: .3890, ground: 878, stem: .13, side: 'right' },
+        ubud: { u: .4256, v: .5438, ground: 215, stem: .10, side: 'left' },
+        padangbai: { u: .6978, v: .5724, ground: 9, stem: .08, side: 'right' }
+      }
+    }
+  };
+
+  [].forEach.call(document.querySelectorAll('[data-reef-map]'), function (box) {
+  var map = MAPS[box.getAttribute('data-reef-map') || 'reef'];
+  if (!map || !window.IntersectionObserver) return;
   var stage = box.querySelector('.reef-stage');
   var canvas = box.querySelector('canvas');
   var pinBox = box.querySelector('.reef-pins');
   var buttons = [].slice.call(box.querySelectorAll('[data-spot]'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var ASPECT = 1734 / 736;   // map width over height; height is 1 unit, about 111 km
-  var TALL = 2.5 / 111000;   // metres to units, drawn 2.5 times taller than life
-  // u, v: position on the grid. stem: pin height. side: where the label hangs.
-  var SPOTS = {
-    menjangan: { u: .0590, v: .1139, stem: .10, side: 'right' },
-    amed: { u: .5385, v: .3560, stem: .13, side: 'left' },
-    amuk: { u: .4745, v: .5380, stem: .07, side: 'left' },
-    gili: { u: .7048, v: .3708, stem: .09, side: 'right' }
-  };
+  var ASPECT = map.aspect;
+  var TALL = 2.5 / map.metres;   // metres to units, drawn 2.5 times taller than life
+  var SPOTS = map.spots;
   var pins = Object.keys(SPOTS).map(function (id) {
     var s = SPOTS[id];
-    return { x: (s.u - .5) * ASPECT, z: s.v - .5, stem: s.stem, side: s.side, el: pinBox.querySelector('[data-pin="' + id + '"]'), id: id };
+    return { x: (s.u - .5) * ASPECT, z: s.v - .5, stem: s.stem, ground: (s.ground || 0) * TALL, side: s.side, el: pinBox.querySelector('[data-pin="' + id + '"]'), id: id };
   });
 
   var VERT = '#version 300 es\n' +
     'precision highp float; precision highp int; uniform sampler2D map; uniform mat4 vp; uniform float rise; uniform ivec2 grid;' +
-    'out float h; out float wall; out vec3 n;' +
+    'out float h; out float wall; out vec3 n; out vec2 t;' +
     'float at(ivec2 p){ vec3 c = texelFetch(map, clamp(p, ivec2(0), grid - 1), 0).rgb; return floor(c.r * 255. + .5) * 256. + floor(c.g * 255. + .5) - 4000.; }' +
     'void main(){ int w = grid.x + 2; ivec2 q = ivec2(gl_VertexID % w, gl_VertexID / w) - 1; ivec2 p = clamp(q, ivec2(0), grid - 1);' +
-    'wall = q == p ? 0. : 1.; h = at(p); float cell = 2. * ' + (111000 * ASPECT).toFixed(1) + ' / float(grid.x);' +
+    'wall = q == p ? 0. : 1.; h = at(p); float cell = 2. * ' + (map.metres * ASPECT).toFixed(1) + ' / float(grid.x);' +
     'n = normalize(vec3((at(p - ivec2(1,0)) - at(p + ivec2(1,0))) * 2.5 / cell, 1., (at(p - ivec2(0,1)) - at(p + ivec2(0,1))) * 2.5 / cell));' +
-    'vec2 uv = vec2(p) / vec2(grid - 1) - .5; float y = wall > .5 ? -.12 : h * ' + TALL.toFixed(9) + ' * rise;' +
+    't = (vec2(p) + .5) / vec2(grid); vec2 uv = vec2(p) / vec2(grid - 1) - .5; float y = wall > .5 ? -.12 : h * ' + TALL.toFixed(9) + ' * rise;' +
     'gl_Position = vp * vec4(uv.x * ' + ASPECT.toFixed(5) + ', y, uv.y, 1.); }';
   var FRAG = '#version 300 es\n' +
-    'precision highp float; in float h; in float wall; in vec3 n; out vec4 color;' +
+    'precision highp float; in float h; in float wall; in vec3 n; in vec2 t; uniform sampler2D heat; out vec4 color;' +
     'float line(float v, float px){ float w = fwidth(v); return (1. - smoothstep(px - .5, px + .5, abs(fract(v - .5) - .5) / max(w, 1e-5))) * (1. - smoothstep(.25, .6, w)); }' +
     'void main(){ vec3 c; if (wall > .001) { color = vec4(.035, .06, .13, 1.); return; }' +
     'if (h > 0.) { c = mix(vec3(.20,.30,.22), vec3(.52,.42,.27), smoothstep(0., 1100., h)); c = mix(c, vec3(.97,.80,.62), smoothstep(900., 3000., h)); }' +
@@ -46,11 +66,17 @@
     'if (h > 0.) c = mix(c, vec3(1., .93, .82), .22 * line(h / 250., .5) + .3 * line(h / 1000., .8));' +
     'else c = mix(c, vec3(.55, .85, .95), .22 * line(h / 250., .5));' +
     'c = mix(c, vec3(1., .95, .86), .75 * (1. - smoothstep(.4, 1.5, abs(h) / max(fwidth(h), 1e-4))) * step(abs(h), 60.));' +
+    // heat: red is the road, green its glow. More rides: orange, then yellow, then near white.
+    (map.heat ? 'vec2 k = texture(heat, t, -.7).rg; float road = smoothstep(.02, .22, k.r); c = mix(c, c * .62, .8);' +
+      'c = mix(c, vec3(1., .34, .08), min(k.g * .75, .6));' +
+      'vec3 hot = mix(vec3(1., .40, .12), vec3(1., .78, .25), smoothstep(.3, .75, k.r)); hot = mix(hot, vec3(1., .97, .85), smoothstep(.75, 1., k.r));' +
+      'c = mix(c, hot, road);' : '') +
     'color = vec4(c, 1.); }';
 
   var gl, prog, loc = {}, count = 0, ready = false, seen = false, dead = false, frame = 0;
   var width = 0, height = 0;
-  var cam = { yaw: -.18, pitch: .86, zoom: 1, x: 0, z: .1, rise: 1 };
+  var HOME = { yaw: -.18, pitch: .86, zoom: 1, x: 0, z: map.z || .1, rise: 1 };
+  var cam = Object.assign({}, HOME);
   var tween = null;
 
   function fail() {
@@ -66,20 +92,31 @@
     return s;
   }
 
-  function setup(img) {
+  function setup(img, heat) {
     prog = gl.createProgram();
     gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     gl.useProgram(prog);
-    ['vp', 'rise', 'grid'].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
+    ['vp', 'rise', 'grid', 'map', 'heat'].forEach(function (k) { loc[k] = gl.getUniformLocation(prog, k); });
 
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.uniform1i(loc.map, 0);
+    if (heat) {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, heat);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(loc.heat, 1);
+    }
     gl.uniform2i(loc.grid, img.naturalWidth, img.naturalHeight);
 
     // one extra ring of vertices around the grid drops down as the side walls
@@ -100,7 +137,7 @@
   // projection * view for a camera orbiting (cam.x, 0, cam.z)
   function matrix() {
     var f = 1 / Math.tan(.3), asp = width / height, near = .05, far = 20;
-    var dist = Math.max(1.36 * f / asp, .64 * f) * cam.zoom + .25;
+    var dist = Math.max((ASPECT / 2 + .182) * f / asp, (map.fit || .64) * f) * cam.zoom + .25;
     var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     var r = [cy, 0, -sy], u = [-sy * sp, cp, -cy * sp], b = [sy * cp, sp, cy * cp];
     var t = function (v) { return -(v[0] * cam.x + v[2] * cam.z); };
@@ -133,7 +170,7 @@
           (.5 - (m[1] * p.x + m[5] * y + m[9] * p.z + m[13]) / w * .5) * height];
       };
       // stand on the foot: perspective leans true verticals near the edges
-      var foot = q(0), top = q(p.stem * Math.sqrt(cam.zoom));
+      var base = p.ground * cam.rise, foot = q(base), top = q(base + p.stem * Math.sqrt(cam.zoom));
       p.el.style.transform = 'translate(' + foot[0].toFixed(1) + 'px,' + top[1].toFixed(1) + 'px)';
       p.el.style.setProperty('--stem', Math.max(foot[1] - top[1], 0).toFixed(1) + 'px');
       // hang the label on its own side unless that would leave the stage
@@ -172,11 +209,17 @@
     gl = canvas.getContext('webgl2', { antialias: true, alpha: true });
     if (!gl) return fail();
     canvas.addEventListener('webglcontextlost', fail);
-    var img = new Image();
-    img.onerror = fail;
-    img.onload = function () {
+    var files = [map.terrain].concat(map.heat || []), left = files.length;
+    var images = files.map(function (src) {
+      var img = new Image();
+      img.onerror = fail;
+      img.onload = function () { if (!--left) loaded(); };
+      img.src = src;
+      return img;
+    });
+    function loaded() {
       if (dead) return;
-      try { setup(img); } catch (e) { return fail(); }
+      try { setup(images[0], images[1]); } catch (e) { return fail(); }
       if (!reduce.matches && !seen) { cam.rise = 0; cam.pitch = 1.35; cam.yaw = 0; }
       ready = true;
       box.classList.add('is-live');
@@ -184,8 +227,7 @@
       if (window.ResizeObserver) new ResizeObserver(size).observe(stage);
       else window.addEventListener('resize', size);
       enter();
-    };
-    img.src = '/images/snorkeling-terrain.png';
+    }
   }
 
   new IntersectionObserver(function (entries, io) {
@@ -202,8 +244,8 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-spot') === id)); });
     pins.forEach(function (p) { p.el.classList.toggle('is-on', p.id === id); });
     var p = pins.filter(function (q) { return q.id === id; })[0];
-    if (p) go({ x: Math.max(p.x, -.72), z: p.z + .06, zoom: .3, pitch: .72, rise: 1 }, 1300);
-    else go({ x: 0, z: .1, zoom: 1, pitch: .86, yaw: -.18, rise: 1 }, 1300);
+    if (p) go({ x: Math.max(p.x, map.minX), z: p.z + .06, zoom: map.near || .3, pitch: .72, rise: 1 }, 1300);
+    else go(HOME, 1300);
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () { select(b.getAttribute('data-spot')); });
@@ -227,5 +269,6 @@
   });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) {
     canvas.addEventListener(t, function () { last = null; });
+  });
   });
 })();

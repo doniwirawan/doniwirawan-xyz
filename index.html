@@ -488,6 +488,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
+      <figure class="reef-map ride-map" data-reef-map="rides">
+        <div class="reef-stage">
+          <img class="reef-poster" src="/images/ride-map.webp" alt="Relief map of south and east Bali with my rides drawn as glowing lines: densest between Ubud and the southeast coast, with long climbs north to Kintamani and Besakih" width="1600" height="1000" loading="lazy">
+          <canvas aria-hidden="true"></canvas>
+          <div class="reef-pins" aria-hidden="true">
+            <div class="reef-pin" data-pin="kintamani"><span>Kintamani</span></div>
+            <div class="reef-pin" data-pin="besakih"><span>Besakih</span></div>
+            <div class="reef-pin" data-pin="ubud"><span>Ubud</span></div>
+            <div class="reef-pin" data-pin="padangbai"><span>Padang Bai</span></div>
+          </div>
+        </div>
+        <div class="reef-controls" role="group" aria-label="Ride map view">
+          <button class="btn" type="button" data-spot="all" aria-pressed="true">Whole map</button>
+          <button class="btn" type="button" data-spot="kintamani" aria-pressed="false">Kintamani</button>
+          <button class="btn" type="button" data-spot="besakih" aria-pressed="false">Besakih</button>
+          <button class="btn" type="button" data-spot="ubud" aria-pressed="false">Ubud</button>
+          <button class="btn" type="button" data-spot="padangbai" aria-pressed="false">Padang Bai</button>
+          <button class="btn" type="button" data-turn>Turn the map</button>
+        </div>
+        <figcaption>
+          217 rides on one map. The brighter the road, the more often I have ridden it. Starts and
+          finishes are trimmed, and heights are drawn 2.5 times taller than life.
+          <span class="reef-hint">Drag to turn it.</span>
+          Elevation: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen Terrain Tiles</a>.
+        </figcaption>
+      </figure>
+
       <h3 class="group-title stamp">Live from Ascent</h3>
       <div class="strava-cards">
         <a class="strava-card" href="https://ascent-analytics.doniwirawan.xyz" target="_blank" rel="noopener">
