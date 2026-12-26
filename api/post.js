@@ -90,6 +90,7 @@ ${switcher}      <button class="theme-toggle" type="button" aria-label="Switch t
         <a href="https://github.com/doniwirawan" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/doniwirawan/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://ko-fi.com/doniwirawan" target="_blank" rel="noopener">Ko-fi</a>
+        <a href="https://www.hostinger.com?REFERRALCODE=I5ZDONIWIPN8" target="_blank" rel="sponsored noopener">Hostinger (referral)</a>
       </nav>
     </div>
   </div>
