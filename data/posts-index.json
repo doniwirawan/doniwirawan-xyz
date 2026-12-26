@@ -1,5 +1,19 @@
 [
   {
+    "slug": "strategi-investasi-saya",
+    "title": "Strategi Investasi Saya, Dibaca dari Portofolionya Sendiri",
+    "excerpt": "Sembilan aset, dua negara, dan satu ETF yang datang terlambat. Ini yang terlihat waktu saya membaca portofolio saya sendiri, dalam persentase.",
+    "published_at": "2026-12-26T06:00:00.000Z",
+    "source": null,
+    "cover_url": "https://doniwirawan.xyz/images/blog/cover-strategi-investasi.png",
+    "lang": "id",
+    "en": {
+      "title": "My Investment Strategy, Read Back From My Own Portfolio",
+      "excerpt": "Nine holdings, two countries, and one ETF that arrived late. What I saw when I read my own portfolio, in percentages.",
+      "cover_url": "https://doniwirawan.xyz/images/blog/cover-strategi-investasi-en.png"
+    }
+  },
+  {
     "slug": "malam-tidur-paling-pendek",
     "title": "Malam Tidur Paling Pendek Saya Selalu yang Menuju Sabtu",
     "excerpt": "Senin sampai Jumat hampir tujuh jam, Sabtu cuma 5 jam 53 menit. Gowes subuh ikut salah, tapi polanya sudah ada sebelum saya rutin gowes.",
